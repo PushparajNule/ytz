@@ -35,7 +35,7 @@ function MyPosts() {
         <div className="flex flex-wrap justify-evenly">
             {posts && posts.map((post) => (
                 <div key={post?.id}>
-                    <PostCard src={post?.thumbnail} alt={post?.title} title={post?.title} owner={post?.user?.username} avatar={post?.user?.avatar} to={`/${post?.id}`}/>
+                    <PostCard src={post?.thumbnail} alt={post?.title} title={post?.title} owner={post?.user?.username} avatar={post?.user?.avatar} to={`/${post?.id}`} views={post?.views.length} />
                 </div>
             ))}
         </div>

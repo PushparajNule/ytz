@@ -4,7 +4,11 @@ import { NavLink } from "react-router"
 
 function Account(){
 
-    const {user} = useAuth()
+    const {user, isLoading} = useAuth()
+
+    if(isLoading){
+        return <div className="flex justify-center items-center">Loading...</div>
+    }
 
     return (
         <>

@@ -69,6 +69,10 @@ class PostApi {
     getPostWatchHistory(id){
         return api.get(`/post/getPostWatchHistory/${id}`)
     }
+
+    updatePostViews(payload){
+        return api.post(`/post/updatePostViews`, payload)
+    }
 }
 
 const postApi = new PostApi()

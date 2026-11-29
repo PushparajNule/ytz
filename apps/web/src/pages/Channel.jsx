@@ -6,13 +6,13 @@ import { useAuth } from "../features/AuthContext.jsx";
 
 function Channel() {
 
-    const {user : loggedUser} = useAuth()
+    const {user : loggedUser, isLoading} = useAuth()
 
     const {username} = useParams()
 
     const isOwner = loggedUser?.username == username
 
-    const {data : user} = useQuery({
+    const {data : user, isLoading : channelLoading} = useQuery({
         queryKey : ["channel", username],
         queryFn : async () => {
             try {
@@ -23,6 +23,10 @@ function Channel() {
             }
         }
     })
+
+    if(isLoading || channelLoading){
+        return <div className="flex justify-center items-center">Loading...</div>
+    }
 
     return (
         <div>

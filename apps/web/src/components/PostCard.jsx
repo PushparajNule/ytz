@@ -1,7 +1,7 @@
 import { NavLink } from 'react-router'
 import Icon from './Icon'
 
-function PostCard({src, alt="Thumbnail", title, avatar, owner, to}){
+function PostCard({src, alt="Thumbnail", title, avatar, owner, to, views}){
 
     return (
         <>
@@ -26,8 +26,14 @@ function PostCard({src, alt="Thumbnail", title, avatar, owner, to}){
                         </div>
 
                         <div className='flex text-sm text-gray-500 justify-between'>
-                            <div className=''>
-                                {owner}
+                            <div className='flex'>
+                                <div className='pr-1'>
+                                    {owner} ~
+                                </div>
+
+                                <div>
+                                    {views} Views
+                                </div>
                             </div>
 
                             <div className=''>

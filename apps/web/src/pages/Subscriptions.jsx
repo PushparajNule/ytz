@@ -48,7 +48,7 @@ function Subscription(){
         <div className="border h-min p-2 mt-1 rounded flex flex-wrap justify-evenly">
             {posts && posts.map((post) => (
                 <div key={post?.id}>
-                    <PostCard src={post?.thumbnail} title={post?.title} avatar={post?.user?.avatar} owner={post?.user?.username} to={`/${post?.id}`} />
+                    <PostCard src={post?.thumbnail} title={post?.title} avatar={post?.user?.avatar} owner={post?.user?.username} to={`/${post?.id}`} views={post?.views.length} />
                 </div>
             ))}
         </div>

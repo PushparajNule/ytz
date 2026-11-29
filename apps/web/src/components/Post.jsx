@@ -175,6 +175,26 @@ function Post() {
         }
     })
 
+    const sessionViewCounted = useRef(false)
+
+    const sessionId = useRef(crypto.randomUUID())
+
+    const updateViewMutation = useMutation({
+        mutationFn : postApi.updatePostViews,
+
+        onSuccess : (data) => {
+            post.viewCount = post?.viewCount + 1;
+            
+            if(sessionId.current == data?.data?.data?.sessionId){
+                sessionViewCounted.current = true
+            }
+        },
+
+        onError : (error) => {
+            error.response.data.errors
+        }
+    })
+
     useEffect(() => {
         try {
             if(progressFetched == true && progress == null){
@@ -195,7 +215,6 @@ function Post() {
 
         if(progress){
             video.currentTime = progress?.progress;
-            console.log(progress)
         }
 
         const saveProgress =  async () => {
@@ -225,24 +244,43 @@ function Post() {
             saveProgress();
         }
 
-
         const handleEnded = () => {
             saveProgress();
+            sessionId.current = crypto.randomUUID()
+            sessionViewCounted.current = false
+            video.currentTime = 0
+            video.play()
+            
         }
 
-        const handleNavigate = () => {
-            saveProgress();
+        const updateView = () => {
+            const data = {
+                sessionId : sessionId.current,
+                postId : postId
+            }
+            
+            try {
+                updateViewMutation.mutateAsync(data);
+            } catch (error) {
+                throw error;
+            }
         }
 
         video?.addEventListener("pause", handlePause)
         video?.addEventListener("ended", handleEnded)
-        video?.addEventListener("navigate", handleNavigate)
+        video?.addEventListener("timeupdate", () => {
+            const threshold = (video.currentTime / video.duration) * 100;
+            if(threshold >= 40 && sessionViewCounted.current == false){
+                updateView();
+                sessionViewCounted.current = true;
+            }
+        });
 
         return () => {
             clearInterval(interval);
             video?.removeEventListener("pause", handlePause)
             video?.removeEventListener("ended", handleEnded)
-            video?.removeEventListener("navigate", handleNavigate)
+            video?.removeEventListener("timeupdate", updateView)
         }
     }, [video])
 
@@ -299,7 +337,11 @@ function Post() {
                         </div>
 
                         <div>
-                            save to playlist / watchlater
+                            save to watchlater
+                        </div>
+
+                        <div>
+                            save to playlist
                         </div>
                     </div>
                 </div>
@@ -307,7 +349,7 @@ function Post() {
                 <div className=" mt-2">
                     <div className="">
                         <div>
-                            Views
+                            Views : {post?.viewCount}
                         </div>
 
                         <div>
@@ -331,7 +373,13 @@ function Post() {
 
             <div className="flex-1/2 w-full border p-2 rounded ml-1 h-full">
                 <div>
-                    suggested posts
+                    <div>
+                        More Posts From {post?.user?.username}
+                    </div>
+
+                    <div>
+                        
+                    </div>
                 </div>
             </div>
         </div>

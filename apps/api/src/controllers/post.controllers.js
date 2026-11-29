@@ -102,8 +102,7 @@ const getPost = AsyncHandler(async (req, res) => {
     const result = await prisma.post.findUnique({
         where : {id : postId},
         include : {
-            user : true,
-            watchhistory : true
+            user : true
         }
     })
 
@@ -146,7 +145,13 @@ const getPost = AsyncHandler(async (req, res) => {
         where : {postId : postId}
     })
 
-    const post = {...result, isPostLiked, isPostDisliked, isSubscribed, subscriberCount, likeCount, dislikeCount}
+    const viewCount = await prisma.views.count({
+        where : {
+            postId : postId
+        }
+    })
+
+    const post = {...result, isPostLiked, isPostDisliked, isSubscribed, subscriberCount, likeCount, dislikeCount, viewCount}
 
     res.status(200).json(new ApiResponse(200, post))
 })
@@ -160,7 +165,7 @@ const getAllPosts = AsyncHandler(async (req, res) => {
                 avatar : true,
                 username : true
             }
-        } },
+        }, views : true},
         orderBy : { createdAt : "desc"}
     })
 
@@ -178,7 +183,7 @@ const getAllPostsByUser = AsyncHandler(async (req, res) => {
                 avatar : true,
                 username : true
             }
-        } },
+        },views : true },
         orderBy : { createdAt : "desc"}
     })
 
@@ -210,7 +215,9 @@ const getAllPostsBySubs = AsyncHandler(async (req, res) => {
                     avatar : true,
                     username : true
                 }
-            }
+            },
+
+            views : true
         },
 
         orderBy : {
@@ -355,9 +362,10 @@ const getAllLikedPostsByUser = AsyncHandler(async (req, res) => {
                             avatar : true,
                             username : true
                         }
-                    }
+                    },
+                    views : true
                 }
-            }
+            },
         }
     })
 
@@ -416,7 +424,8 @@ const getWatchHistory = AsyncHandler(async (req, res) => {
         include : {
             post : {
                 include : {
-                    user : true
+                    user : true,
+                    views : true
                 }
             }
         },
@@ -463,4 +472,20 @@ const getPostWatchHistory = AsyncHandler(async (req, res) => {
     res.status(200).json(new ApiResponse(200, history, "Post History Fetched"))
 })
 
-export {createPost, updatePost, getPost, deletePost, getAllPosts, getAllPostsByUser, getAllPostsBySubs, likePost, dislikePost, unlikePost, undislikePost, getAllLikedPostsByUser, createWatchHistory, updateWatchHistory, getWatchHistory, deleteWatchHistory, getPostWatchHistory}
+const updatePostViews = AsyncHandler(async (req, res) => {
+
+    const userId = req.user.id
+    const { postId, sessionId } = req.body
+
+    const view = await prisma.views.create({
+        data : {
+            userId : userId,
+            postId : postId,
+            sessionId : sessionId
+        }
+    })
+
+    res.status(201).json(new ApiResponse(200, view, "View Added"))
+})
+
+export {createPost, updatePost, getPost, deletePost, getAllPosts, getAllPostsByUser, getAllPostsBySubs, likePost, dislikePost, unlikePost, undislikePost, getAllLikedPostsByUser, createWatchHistory, updateWatchHistory, getWatchHistory, deleteWatchHistory, getPostWatchHistory, updatePostViews}
