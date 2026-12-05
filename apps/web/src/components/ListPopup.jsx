@@ -1,6 +1,5 @@
-import React from 'react'
 
-function ListPopup() {
+function ListPopup(){
   return (
     <div>ListPopup</div>
   )

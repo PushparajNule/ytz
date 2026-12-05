@@ -16,7 +16,8 @@ export function AuthProvider({children}){
                     throw error
                 }
                 await authApi.refreshAccessToken()
-                return await authApi.currentUser()
+                const res = await authApi.currentUser() 
+                return res?.data?.data;
             }
         },
         staleTime : (1000 * 60) * 30

@@ -33,6 +33,9 @@ app.use("/api/v1/post", postRoutes)
 import subsRoutes from './routes/subs.routes.js'
 app.use("/api/v1/subs", subsRoutes)
 
+import playlistRoutes from './routes/playlist.routes.js'
+app.use("/api/v1/playlist", playlistRoutes)
+
 app.use(notFound)
 app.use(errorHandler)
 

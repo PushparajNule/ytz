@@ -20,6 +20,7 @@ model User {
 
   posts Post[] @relation("owner")
   playlist PlayList[]
+  playlistItem PlayListItem[]
   watchlist WatchList[]
   watchhistory WatchHistory[]
   views Views[]
@@ -82,14 +83,17 @@ model PlayList {
 model PlayListItem {
   playlistId String
   postId String
+  userId String
 
   playlist PlayList @relation(fields: [playlistId], references: [id], onDelete: Cascade)
   post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   addedAt DateTime @default(now())
 
   @@id([playlistId, postId])
   @@index([playlistId, addedAt])
+  @@index([postId, userId]) 
 }
 
 model WatchList {
@@ -102,6 +106,7 @@ model WatchList {
   addedAt DateTime @default(now())
 
   @@id([userId, postId])
+  @@index([userId, postId])
   @@index([userId, addedAt])
 }
 

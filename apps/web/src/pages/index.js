@@ -15,6 +15,8 @@ import LikedPosts from "./LikedPosts.jsx";
 
 import Post from "../components/Post.jsx";
 import CreatePost from "./CreatePost.jsx";
+import CreatePlaylist from "./CreatePlaylist.jsx";
+import PlaylistPosts from "./PlaylistPosts.jsx";
 
 import UpdateAccount from "./UpdateAccount.jsx";
 import UpdateAccountDetails from "./UpdateAccount/UpdateAccountDetails.jsx";
@@ -24,4 +26,4 @@ import UpdateAvatar from "./UpdateAccount/UpdateAvatar.jsx";
 import UpdateCoverImage from "./UpdateAccount/UpdateCoverImage.jsx";
 import Appearance from "./Appearance.jsx";
 
-export {Home, Subscriptions, Playlists, Account, Channel, Settings, PrivacyPolicy, Signup, Login, CreatePost, MyPosts, LikedPosts, UpdateAccount, Appearance, UpdateAccountDetails, UpdateEmail, UpdatePassword, UpdateAvatar, UpdateCoverImage, Logout, Post}
+export {Home, Subscriptions, Playlists, Account, Channel, Settings, PrivacyPolicy, Signup, Login, CreatePost, MyPosts, LikedPosts, UpdateAccount, Appearance, UpdateAccountDetails, UpdateEmail, UpdatePassword, UpdateAvatar, UpdateCoverImage, Logout, Post, CreatePlaylist, PlaylistPosts}

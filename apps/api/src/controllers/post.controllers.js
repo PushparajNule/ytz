@@ -1,6 +1,6 @@
 import cloudinary from "../db/cloudinary.js";
-import { prisma } from "../db/db.js";
 import {deleteFromCloudinary, uploadToCloudinary, videoUploadToCloudinary} from "../services/uploadToCloud.js";
+import { prisma } from "../db/db.js";
 import ApiError from "../utils/ApiError.js";
 import ApiResponse from "../utils/ApiResponse.js";
 import AsyncHandler from "../utils/AsyncHandler.js";
@@ -97,6 +97,8 @@ const updatePost = AsyncHandler(async (req, res) => {
 })
 
 const getPost = AsyncHandler(async (req, res) => {
+
+    const userId = req.user.id
     const postId = req.params.id
 
     const result = await prisma.post.findUnique({
@@ -151,7 +153,23 @@ const getPost = AsyncHandler(async (req, res) => {
         }
     })
 
-    const post = {...result, isPostLiked, isPostDisliked, isSubscribed, subscriberCount, likeCount, dislikeCount, viewCount}
+    const addedToWatchLater = !!(await prisma.watchList.findUnique({
+        where : {
+            userId_postId : {
+                userId : userId,
+                postId : postId
+            }
+        }
+    }))
+
+    const addedToPlaylist = await prisma.playListItem.findMany({
+        where : {
+            userId : userId,
+            postId : postId
+        }
+    })
+
+    const post = {...result, isPostLiked, isPostDisliked, isSubscribed, subscriberCount, likeCount, dislikeCount, viewCount, addedToWatchLater, addedToPlaylist}
 
     res.status(200).json(new ApiResponse(200, post))
 })
@@ -190,6 +208,30 @@ const getAllPostsByUser = AsyncHandler(async (req, res) => {
     res.status(200).json(new ApiResponse(200, posts))
 })
 
+const getAllPubllicPostsByUser = AsyncHandler(async (req, res) => {
+
+    const userId = req.params.id
+
+    const posts = await prisma.post.findMany({
+        where : { 
+            owner : userId,
+            status : "PUBLIC"
+        },
+        include : { 
+            user : {
+                select : {
+                    avatar : true,
+                    username : true
+                }
+            },
+            views : true
+        },
+        orderBy : { createdAt : "desc"}
+    })
+
+    res.status(200).json(new ApiResponse(200, posts))
+})
+
 const getAllPostsBySubs = AsyncHandler(async (req, res) => {
 
     const userId = req.user.id
@@ -206,7 +248,9 @@ const getAllPostsBySubs = AsyncHandler(async (req, res) => {
         where : {
             owner : {
                 in : channelIds
-            }
+            },
+
+            status : "PUBLIC"
         },
 
         include : {
@@ -488,4 +532,4 @@ const updatePostViews = AsyncHandler(async (req, res) => {
     res.status(201).json(new ApiResponse(200, view, "View Added"))
 })
 
-export {createPost, updatePost, getPost, deletePost, getAllPosts, getAllPostsByUser, getAllPostsBySubs, likePost, dislikePost, unlikePost, undislikePost, getAllLikedPostsByUser, createWatchHistory, updateWatchHistory, getWatchHistory, deleteWatchHistory, getPostWatchHistory, updatePostViews}
+export {createPost, updatePost, getPost, deletePost, getAllPosts, getAllPostsByUser, getAllPostsBySubs, likePost, dislikePost, unlikePost, undislikePost, getAllLikedPostsByUser, createWatchHistory, updateWatchHistory, getWatchHistory, deleteWatchHistory, getPostWatchHistory, updatePostViews, getAllPubllicPostsByUser}

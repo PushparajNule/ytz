@@ -1,0 +1,210 @@
+import { prisma } from "../db/db.js";
+import ApiError from "../utils/ApiError.js";
+import ApiResponse from "../utils/ApiResponse.js";
+import AsyncHandler from "../utils/AsyncHandler.js";
+
+const addToWatchLater = AsyncHandler(async (req, res) => {
+
+    const userId = req.user.id
+    const postId = req.params.id
+
+    await prisma.watchList.create({
+        data : {
+            userId : userId,
+            postId : postId
+        }
+    })
+
+    res.status(200).json(new ApiResponse(200, null, "Added To Watch Later"))
+})
+
+const getWatchLater = AsyncHandler(async (req, res) => {
+
+    const userId = req.user.id
+
+    const watchLater = await prisma.watchList.findMany({
+        where : {
+            userId : userId
+        },
+
+        include : {
+            post : {
+                select : {
+                    id : true,
+                    thumbnail : true,
+                    title : true,
+                    views : true
+                }
+            },
+
+            user : {
+                select : {
+                    username : true,
+                    avatar : true,
+                }
+            }
+        },
+
+        orderBy : {
+            addedAt : "desc"
+        }
+    })
+
+    res.status(200).json(new ApiResponse(200, watchLater, "Watch Later Fetched"))
+})
+
+const removeFromWatchLater = AsyncHandler(async (req, res) => {
+
+    const userId = req.user.id
+    const postId = req.params.id
+
+    await prisma.watchList.delete({
+        where : {
+            userId_postId : {
+                userId : userId,
+                postId : postId
+            }
+        }
+    })
+
+    res.status(200).json(new ApiResponse(200, null, "Removed From Watch Later"))
+})
+
+const createPlaylist = AsyncHandler(async (req, res) => {
+
+    const userId = req.user.id
+    const { status, title, description } = req.body
+
+    await prisma.playList.create({
+        data : {
+            userId : userId,
+            status : status,
+            title : title,
+            ...(description !== undefined && {description})
+        }
+    })
+
+    res.status(201).json(new ApiResponse(201, null, "Playlist Created Successfully"))
+})
+
+const addToPlaylist = AsyncHandler(async (req, res) => {
+
+    const { playlistId, postId } = req.body
+    const userId = req.user.id
+
+    await prisma.playListItem.create({
+        data : {
+            playlistId : playlistId,
+            postId : postId,
+            userId : userId
+        }
+    })
+
+    res.status(201).json(new ApiResponse(201, null, "Added To Playlist"))
+})
+
+const getAllPlaylistsByUser = AsyncHandler(async (req, res) => {
+
+    const userId = req.params.id
+
+    const playlists = await prisma.playList.findMany({
+        where : {
+            userId :  userId
+        },
+
+        orderBy : {
+            createdAt : "desc"
+        }
+    })
+
+    console.log(userId)
+
+    res.status(200).json(new ApiResponse(200, playlists, "User Playlists Fetched"))
+})
+
+const getAllPublicPlaylistsByUser = AsyncHandler(async (req, res) => {
+
+    const userId = req.params.id
+
+    const playlists = await prisma.playList.findMany({
+        where : {
+            userId :  userId,
+            status : "PUBLIC"
+        },
+
+        orderBy : {
+            createdAt : "desc"
+        }
+    })
+
+    console.log(userId)
+
+    res.status(200).json(new ApiResponse(200, playlists, "User Playlists Fetched"))
+})
+
+const getPostsInPlaylist = AsyncHandler(async (req, res) => {
+
+    const playlistId = req.params.id
+
+    const posts = await prisma.playListItem.findMany({
+        where : {
+            playlistId : playlistId
+        },
+
+        include : {
+            post : {
+                select : {
+                    id : true,
+                    thumbnail : true,
+                    title : true,
+                    views : true,
+                    user : {
+                        select : {
+                            username : true,
+                            avatar : true
+                        }
+                    }
+                },
+            }
+        },
+
+        orderBy : {
+            addedAt : "desc"
+        }
+    })
+
+    res.status(200).json(new ApiResponse(200, posts, "Posts In Playlist Fetched"))
+})
+
+const deletePlaylist = AsyncHandler(async (req, res) => {
+
+    const playlistId = req.body.playlistId
+
+    await prisma.playList.delete({
+        where : {
+            id : playlistId
+        }
+    })
+
+    res.status(200).json(new ApiResponse(200, null, "Playlist Deleted"))
+})
+
+const removeFromPlaylist = AsyncHandler(async (req, res) => {
+
+    const { playlistId, postId } = req.body
+
+    console.log(req.body)
+
+    await prisma.playListItem.delete({
+        where : {
+            playlistId_postId : {
+                playlistId : playlistId,
+                postId : postId
+            }
+        }
+    })
+
+    res.status(200).json(new ApiResponse(200, null, "Post Removed From Playlist"))
+})
+
+export {addToWatchLater, getWatchLater, removeFromWatchLater, createPlaylist, addToPlaylist, getAllPlaylistsByUser, getPostsInPlaylist, deletePlaylist, removeFromPlaylist, getAllPublicPlaylistsByUser}

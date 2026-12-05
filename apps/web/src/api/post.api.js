@@ -30,6 +30,10 @@ class PostApi {
         return api.get(`/post/getAllPostsBySubs`)
     }
 
+    getAllPubllicPostsByUser(id){
+        return api.get(`/post/getAllPubllicPostsByUser/${id}`)
+    }
+
     likePost(id){
         return api.post(`/post/likePost/${id}`)
     }

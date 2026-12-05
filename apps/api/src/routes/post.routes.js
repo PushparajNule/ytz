@@ -1,9 +1,9 @@
-import express from 'express'
-import { createPost, createWatchHistory, deletePost, deleteWatchHistory, dislikePost, getAllLikedPostsByUser, getAllPosts, getAllPostsBySubs, getAllPostsByUser, getPost, getPostWatchHistory, getWatchHistory, likePost, undislikePost, unlikePost, updatePost, updatePostViews, updateWatchHistory } from '../controllers/post.controllers.js';
+import express from 'express';
+import { createPost, createWatchHistory, deletePost, deleteWatchHistory, dislikePost, getAllLikedPostsByUser, getAllPosts, getAllPostsBySubs, getAllPostsByUser, getAllPubllicPostsByUser, getPost, getPostWatchHistory, getWatchHistory, likePost, undislikePost, unlikePost, updatePost, updatePostViews, updateWatchHistory } from '../controllers/post.controllers.js';
 import authMiddleware from '../middlewares/auth.middleware.js';
 import { validateRequest } from '../middlewares/validateRequest.js';
 import { createPostSchema, paramSchema, updatePostSchema } from '../validators/post.schema.js';
-import { diskUpload, memoryUpload } from '../utils/Multer.js';
+import { diskUpload } from '../utils/Multer.js';
 import checkPostOwnership from '../middlewares/post.middleware.js';
 
 const route = express.Router()
@@ -13,15 +13,17 @@ route.post("/createPost", authMiddleware, diskUpload.fields([
     {name : "video", maxCount : 1}
 ]), validateRequest(createPostSchema), createPost)
 
-route.patch("/updatePost/:id", authMiddleware, checkPostOwnership, validateRequest(paramSchema, "params"), validateRequest(updatePostSchema), updatePost)
+route.patch("/updatePost/:id", authMiddleware, validateRequest(paramSchema, "params"), checkPostOwnership, validateRequest(updatePostSchema), updatePost)
 
 route.get("/getPost/:id", authMiddleware, validateRequest(paramSchema, "params"), getPost)
 
-route.delete("/deletePost/:id", authMiddleware, checkPostOwnership, validateRequest(paramSchema, "params"), deletePost)
+route.delete("/deletePost/:id", authMiddleware, validateRequest(paramSchema, "params"), checkPostOwnership, deletePost)
 
 route.get("/getAllPosts", getAllPosts)
 
 route.get("/getAllPostsByUser/:id", authMiddleware, validateRequest(paramSchema, "params"), getAllPostsByUser)
+
+route.get("/getAllPubllicPostsByUser/:id", validateRequest(paramSchema, "params"), getAllPubllicPostsByUser)
 
 route.get("/getAllPostsBySubs", authMiddleware, getAllPostsBySubs)
 

@@ -1,14 +1,14 @@
 import { NavLink } from 'react-router'
 import Icon from './Icon'
 
-function PostCard({src, alt="Thumbnail", title, avatar, owner, to, views}){
+function PostCard({src, alt="Thumbnail", title, avatar, owner, to, views, className = "h-80 w-130"}){
 
     return (
         <>
         <div className='w-max mt-4 hover:bg-gray-300 p-2 rounded'>
             <NavLink to={to}>
                 <div>
-                    <Icon src={src} alt={alt} className='h-80 w-130 rounded-sm'/>
+                    <Icon src={src} alt={alt} className={`${className} rounded-sm`}/>
                 </div>
             </NavLink>
 

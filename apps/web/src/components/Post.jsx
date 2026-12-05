@@ -8,6 +8,8 @@ import { useAuth } from "../features/AuthContext"
 import ShareBtn from "./ShareBtn"
 import VideoPlayer from "./VideoPlayer"
 import { useEffect, useRef, useState } from "react"
+import playlistApi from "../api/playlist.api"
+import AddToPlaylistPopup from "./AddToPlaylistPopup"
 
 function Post() {
 
@@ -284,6 +286,44 @@ function Post() {
         }
     }, [video])
 
+    const addToWatchLaterMutation = useMutation({
+        mutationFn : playlistApi.addToWatchLater,
+
+        onSuccess : () => {
+            queryClient.invalidateQueries({
+                queryKey : ["user"]
+            })
+
+            queryClient.invalidateQueries({
+                queryKey : ["post", postId]
+            })
+        },
+
+        onError : (error) => {
+            error.response.data.errors
+        }
+    })
+
+    const removeFromWatchLaterMutation = useMutation({
+        mutationFn : playlistApi.removeFromWatchLater,
+
+        onSuccess : () => {
+            queryClient.invalidateQueries({
+                queryKey : ["user"]
+            })
+
+            queryClient.invalidateQueries({
+                queryKey : ["post", postId]
+            })
+        },
+
+        onError : (error) => {
+            error.response.data.errors
+        }
+    })
+
+    const [isPlaylistOpen, setIsPlaylistOpen] = useState(false)
+
     if(isLoading || progressLoading){
         return <div>Loading Post...</div>
     }
@@ -301,58 +341,61 @@ function Post() {
                         {post && post?.title}
                     </div>
 
-                    <div className="flex justify-evenly mt-2">
-                        <div>
+                    <div className="flex mt-4">
+                        <div className="flex justify-center items-center w-max">
+                            <div className="mr-2">
+                                <Icon src={post?.user?.avatar} alt="Avatar" className="h-16 w-24" />
+                            </div>
+
                             <div>
                                 <div>
-                                    <Icon src={post?.user?.avatar} alt="Avatar" className="h-13 w-13" />
+                                    {post && post?.user?.username}
                                 </div>
 
-                                <div>
-                                    <div>
-                                        {post && post?.user?.username}
-                                    </div>
-
-                                    <div>
-                                        {post && post?.subscriberCount} Subscribers
-                                    </div>
+                                <div className="w-max">
+                                    {post && post?.subscriberCount} Subscribers
                                 </div>
                             </div>
                         </div>
 
-                        <div>
-                            {user?.id === post?.owner ? "" : post?.isSubscribed ? <Button onClick={() => unsubscribeMutation.mutate(post?.owner)}>Subscribed</Button> : <Button className="h-min" onClick={() => subscribeMutation.mutate(post?.owner)} disabled={subscribeMutation.isPending}>{subscribeMutation.isPending ? "Subscribing" : "Subscribe"}</Button>}
-                        </div>
+                        <div className="flex justify-evenly items-center w-full">
+                            <div>
+                                {user?.id === post?.owner ? "" : post?.isSubscribed ? <Button onClick={() => unsubscribeMutation.mutate(post?.owner)}>Subscribed</Button> : <Button className="h-min" onClick={() => subscribeMutation.mutate(post?.owner)} disabled={subscribeMutation.isPending}>{subscribeMutation.isPending ? "Subscribing" : "Subscribe"}</Button>}
+                            </div>
 
-                        <div>
-                            {post?.isPostLiked ? <Button onClick={() => unlikeMutation.mutate(postId)} disabled={unlikeMutation.isPending}>{unlikeMutation.isPending ? "Unliking" : "Liked"}</Button> : <Button className="h-min" onClick={() => likeMutation.mutate(postId)} disabled={likeMutation.isPending}>{likeMutation.isPending ? "Liking" : "Like"}</Button>}
-                        </div>
+                            <div>
+                                {post?.isPostLiked ? <Button onClick={() => unlikeMutation.mutate(postId)} disabled={unlikeMutation.isPending}>{unlikeMutation.isPending ? "Unliking" : "Liked"}</Button> : <Button className="h-min" onClick={() => likeMutation.mutate(postId)} disabled={likeMutation.isPending}>{likeMutation.isPending ? "Liking" : "Like"}</Button>}
+                            </div>
 
-                        <div>
-                            {post?.isPostDisliked ? <Button onClick={() => undislikeMutation.mutate(postId)} disabled={undislikeMutation.isPending}>{undislikeMutation.isPending ? "Undisliking" : "Disliked"}</Button> : <Button onClick={() => dislikeMutation.mutate(postId)} disabled={dislikeMutation.isPending}>{dislikeMutation.isPending ? "Disliking" : "Dislike"}</Button>}
-                        </div>
+                            <div>
+                                {post?.isPostDisliked ? <Button onClick={() => undislikeMutation.mutate(postId)} disabled={undislikeMutation.isPending}>{undislikeMutation.isPending ? "Undisliking" : "Disliked"}</Button> : <Button onClick={() => dislikeMutation.mutate(postId)} disabled={dislikeMutation.isPending}>{dislikeMutation.isPending ? "Disliking" : "Dislike"}</Button>}
+                            </div>
 
-                        <div>
-                            <ShareBtn id={postId}/>
-                        </div>
+                            <div>
+                                <ShareBtn id={postId}/>
+                            </div>
 
-                        <div>
-                            save to watchlater
-                        </div>
+                            <div>
+                                {post?.addedToWatchLater ? <Button onClick={() => removeFromWatchLaterMutation.mutate(postId)} disabled={removeFromWatchLaterMutation.isPending}>{removeFromWatchLaterMutation.isPending ? "Removing From Watch Later" : "Remove From Watch Later"}</Button> : <Button onClick={() => addToWatchLaterMutation.mutate(postId)} disabled={addToWatchLaterMutation.isPending}>{addToWatchLaterMutation.isPending ? "Adding To Watch Later" : "Add To Watch Later"}</Button>}
+                            </div>
 
-                        <div>
-                            save to playlist
+                            <div>
+                                <Button onClick={() => setIsPlaylistOpen(true)} className="pr-2">Save To Playlist</Button>
+                                <div>
+                                    {isPlaylistOpen && <AddToPlaylistPopup isOpen={isPlaylistOpen} onClose={() => setIsPlaylistOpen(false)} addedToPlaylists={post.addedToPlaylist} postId={postId} />}
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <div className=" mt-2">
                     <div className="">
-                        <div>
-                            Views : {post?.viewCount}
-                        </div>
+                            <div>
+                                Views : {post?.viewCount}
+                            </div>
 
-                        <div>
+                            <div>
                             {post?.likeCount} Likes
                         </div>
 
