@@ -56,21 +56,21 @@ function Signup() {
                 <NavLink to={"/login"} className={`underline`}>SignIn Here...</NavLink>
             </div>
 
-            <div className='border w-min p-4 mt-2'>
-                <Input {...register("username")} error={signupMutation.error} label="username : " placeholder="username" className="border" />
+            <div className=' w-min p-4 mt-2'>
+                <Input {...register("username")} error={signupMutation.error} label="username : " placeholder="username" className="" />
 
-                <Input {...register("email")} label="email : " placeholder="email" className="border"/>
+                <Input {...register("email")} label="email : " placeholder="email" className=""/>
 
-                <Input {...register("password")} label="password : " placeholder="password" className="border"/>
+                <Input {...register("password")} label="password : " placeholder="password" className=""/>
 
-                <Input {...register("avatar")} type="file" accept="image/*" label="avatar : " required={false} className="border"/>
+                <Input {...register("avatar")} type="file" accept="image/*" label="avatar : " required={false} className=""/>
 
-                <Input {...register("coverImage")} type="file" accept="image/*" label="coverImage : " className="border" required={false}/>
+                <Input {...register("coverImage")} type="file" accept="image/*" label="coverImage : " className="" required={false}/>
 
-                <Button type="submit" className="border" disabled={signupMutation.isPending}>{signupMutation.isPending ? "Registering..." : "Signup"}</Button>
+                <Button type="submit" className="" disabled={signupMutation.isPending}>{signupMutation.isPending ? "Registering..." : "Signup"}</Button>
 
                 {signupMutation.isError && <div>
-                    <p className='border p-2 rounded'>{signupMutation.error.response.data.errors}</p>
+                    <p className=' p-2 rounded'>{signupMutation.error.response.data.errors}</p>
                 </div>}
             </div>
 

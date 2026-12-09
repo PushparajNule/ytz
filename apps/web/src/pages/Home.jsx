@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query"
 import { useAuth } from "../features/AuthContext"
 import postApi from "../api/post.api"
-import { PostCard } from "../components"
+import { Loading, PostCard } from "../components"
 
 function Home(){
 
@@ -20,16 +20,12 @@ function Home(){
     })
 
     if(isLoading || postLoading){
-        return <div>Loading Posts...</div>
+        return <Loading />
     }
 
     return (
         <>
-            <div className="flex justify-center">
-                {user && <h1>Welcome Back!!! {user?.username}</h1>}
-            </div>
-
-            <div className="flex flex-wrap justify-evenly">
+            <div className="grid grid-cols-3 gap-8 p-2 overflow-scroll scrollbar-none max-h-[90vh]">
                 {posts && posts.map((post) => (
                     <div key={post?.id}>
                         <PostCard src={post?.thumbnail} alt={post?.title} title={post?.title} owner={post?.user?.username} avatar={post?.user?.avatar} to={`/post/${post?.id}`} views={post?.views.length}/>

@@ -24,15 +24,15 @@ function Logout(){
     
     return (
         <>
-        <div className="border p-2 rounded">
+        <div className=" p-2 rounded">
             <div className="m-2">
                 {user?.username}, Are You Sure You Want To Logout???
             </div>
 
             <div className="flex justify-between m-2">
-                <Button className="border p-1 rounded" onClick={() => {logoutMutation.mutate()}} disabled={logoutMutation.isPending}>{logoutMutation.isPending ? "Logging Out..." : "Yes, Logout"}</Button>
-                <Button className="border p-1 rounded" onClick={() => {navigate(`/login`)}} disabled={logoutMutation.isPending}>Use Another Account</Button>
-                <Button className="border p-1 rounded" onClick={() => {navigate(`/`)}} disabled={logoutMutation.isPending}>No</Button>
+                <Button className=" p-1 rounded" onClick={() => {logoutMutation.mutate()}} disabled={logoutMutation.isPending}>{logoutMutation.isPending ? "Logging Out..." : "Yes, Logout"}</Button>
+                <Button className=" p-1 rounded" onClick={() => {navigate(`/login`)}} disabled={logoutMutation.isPending}>Use Another Account</Button>
+                <Button className=" p-1 rounded" onClick={() => {navigate(`/`)}} disabled={logoutMutation.isPending}>No</Button>
             </div>
         </div>
         </>

@@ -1,5 +1,11 @@
 @import 'tailwindcss';
 
-#root {
+@theme{
+    --color-background-main: #0f0f0f;
+    --color-background-1: #1c1c1c;
+    --color-hover: #2e2d2d;
+}
+
+#root{
     @apply h-screen;
 }

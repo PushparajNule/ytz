@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query"
 import { useAuth } from "../features/AuthContext"
 import postApi from "../api/post.api"
-import { PostCard } from "../components"
+import { Loading, PostCard } from "../components"
 
 function LikedPosts(){
 
@@ -20,10 +20,10 @@ function LikedPosts(){
     })
 
     if(isLoading){
-        return <div>Loading...</div>
+        return <Loading/>   
     }
     return (
-        <div className="flex flex-wrap justify-evenly">
+        <div className="grid grid-cols-4 gap-2 p-2">
             {posts && posts.map((post) => (
                 <div key={post?.postId}>
                     <PostCard src={post?.post?.thumbnail} title={post?.post?.title} avatar={post?.post?.user?.avatar} owner={post?.post?.user?.username} to={`/post/${post?.postId}`} className="h-60 w-100" views={post?.post?.views?.length} />

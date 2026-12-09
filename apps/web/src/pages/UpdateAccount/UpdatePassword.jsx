@@ -41,19 +41,19 @@ function UpdatePassword() {
 
     return (
         <>
-        <div className="border p-2 rounded w-min">
+        <div className=" p-2 rounded w-min">
             <div>
                 <form onSubmit={handleSubmit(submitPassword)}>
-                    <Input type={showPass ? "text" : "password"} {...register("oldPassword")} label="Enter Your Old Password" placeholder="oldPassword" className="border"/>
-                    <Input type={showPass ? "text" : "password"} {...register("newPassword")} label="Enter Your New Password" placeholder="newPassword" className="border"/>
+                    <Input type={showPass ? "text" : "password"} {...register("oldPassword")} label="Enter Your Old Password" placeholder="oldPassword" className=""/>
+                    <Input type={showPass ? "text" : "password"} {...register("newPassword")} label="Enter Your New Password" placeholder="newPassword" className=""/>
                     <div className="flex h-min w-max">
-                        <Button className="border p-2 rounded mt-1" disabled={passwordMutation.isPending}>{passwordMutation.isPending ? "Updating..." : "Update"}</Button>
-                        <Button type="button" onClick={() => {setShowPass(!showPass)}} className="border p-2 rounded mt-1 ml-2">{showPass ? "Hide Password" : "Show Password"}</Button>
+                        <Button className=" p-2 rounded mt-1" disabled={passwordMutation.isPending}>{passwordMutation.isPending ? "Updating..." : "Update"}</Button>
+                        <Button type="button" onClick={() => {setShowPass(!showPass)}} className=" p-2 rounded mt-1 ml-2">{showPass ? "Hide Password" : "Show Password"}</Button>
                     </div>
                 </form>
 
                 {passwordMutation.isError && <div>
-                        <p className='border p-2 rounded'>{passwordMutation.error.response.data.message}</p>
+                        <p className=' p-2 rounded'>{passwordMutation.error.response.data.message}</p>
                     </div>}
 
                 {passwordMutation.isSuccess && <div>

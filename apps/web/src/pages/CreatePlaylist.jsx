@@ -55,24 +55,24 @@ function CreatePlaylist(){
         <div>
             <form onSubmit={handleSubmit(submitPlaylist)}>
                 <div>
-                    <Input {...register("title")} label="Playlist Title" placeholder="Title" className="border" required={true} />
-                    <Input {...register("description")} label="Playlist Description" placeholder="Description" className="border" required={false} />
+                    <Input {...register("title")} label="Playlist Title" placeholder="Title" className="" required={true} />
+                    <Input {...register("description")} label="Playlist Description" placeholder="Description" className="" required={false} />
                 </div>
 
                 <div>
                     <label>Status Of The Post : </label>
                     <div>
-                        <input {...register("status")} type="radio" value="PUBLIC" error={playlistMutation.error} className="border p-1 mr-2"/>
+                        <input {...register("status")} type="radio" value="PUBLIC" error={playlistMutation.error} className=" p-1 mr-2"/>
                         <label>PUBLIC</label>
                     </div>
                     
                     <div>
-                        <input {...register("status")} type="radio" value="PRIVATE" error={playlistMutation.error} className="border p-1 mr-2"/>
+                        <input {...register("status")} type="radio" value="PRIVATE" error={playlistMutation.error} className=" p-1 mr-2"/>
                         <label>PRIVATE</label>
                     </div>
                 </div>
 
-                <Button type="submit" disabled={playlistMutation.isPending} className="border p-0.5 rounded">{playlistMutation.isPending ? "Creating..." : "Create Playlist"}</Button>
+                <Button type="submit" disabled={playlistMutation.isPending} className=" p-0.5 rounded">{playlistMutation.isPending ? "Creating..." : "Create Playlist"}</Button>
             </form>
         </div>
     )

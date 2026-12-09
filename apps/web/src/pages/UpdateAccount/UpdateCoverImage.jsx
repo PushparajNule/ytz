@@ -46,12 +46,12 @@ function UpdateCoverImage() {
 
             <div className="p-1 m-2">
                 <form onSubmit={handleSubmit(submitCoverImage)}>
-                    <Input type="file" {...register("coverImage")} accept="image/*" label="Choose New CoverImage" className="border hover:cursor-pointer"/>
-                    <Button className="border rounded p-1 mt-1">{coverImageMutation.isPending ? "Updating..." : "Update"}</Button>
+                    <Input type="file" {...register("coverImage")} accept="image/*" label="Choose New CoverImage" className=" hover:cursor-pointer"/>
+                    <Button className=" rounded p-1 mt-1">{coverImageMutation.isPending ? "Updating..." : "Update"}</Button>
                 </form>
 
                 {coverImageMutation.isError && <div>
-                        <p className='border p-2 rounded'>{coverImageMutation.error.response.data.message}</p>
+                        <p className=' p-2 rounded'>{coverImageMutation.error.response.data.message}</p>
                     </div>}
 
                 {coverImageMutation.isSuccess && <div>

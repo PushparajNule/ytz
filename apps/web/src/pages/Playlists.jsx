@@ -3,7 +3,7 @@ import playlistApi from "../api/playlist.api"
 import { NavLink, useParams } from "react-router";
 import { useAuth } from "../features/AuthContext";
 import subsApi from "../api/subs.api";
-import { PlaylistCard } from "../components";
+import { Loading, PlaylistCard } from "../components";
 
 function Playlists(){
 
@@ -13,7 +13,7 @@ function Playlists(){
     const isOwner = user?.username == username
 
     const {data : playlists, isLoading : playlistsLoading} = useQuery({
-        queryKey : ["playlists"],
+        queryKey : ["playlists", username],
 
         queryFn : async () => {
             try {
@@ -26,28 +26,24 @@ function Playlists(){
         } 
     })
 
-    console.log(playlists)
-
     if(playlistsLoading){
-        return <div>Loading...</div>
-    }
-
-    if(!playlists){
-        return <div>No Playlists Created Yet...</div>
+        return <Loading text={"Playlists"}/>
     }
 
     return (
         <>
             {isOwner && <NavLink to={`/createPlaylist`}>
-                <div className="border w-max p-2 rounded-2xl">
+                <div className=" w-max mt-6 ml-4 p-2 rounded-xl border-b border-t hover:bg-hover">
                     Create New Playlist
                 </div>
             </NavLink>}
+
+            {!playlists && <div>No Playlists Created Yet...</div>}
             
-            <div className="flex flex-wrap justify-evenly">
+            <div className="grid grid-cols-4 gap-10 p-4 justify-evenly">
                 {playlists && playlists.map((playlist) => (
                     <div key={playlist?.id}>
-                        <PlaylistCard alt={playlist.title} to={`/playlist/${playlist.id}`}/>
+                        <PlaylistCard src={playlist.items[0]?.post.thumbnail} alt={playlist.title} to={`/playlist/${playlist.id}`} title={playlist.title} status={playlist.status} totalVids={playlist.items.length}/>
                     </div>
                 ))}
             </div>

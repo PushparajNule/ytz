@@ -1,16 +1,17 @@
 import { Navigate, Outlet } from "react-router"
 import { useAuth } from "./AuthContext"
+import { Loading } from "../components"
 
 function Protected(){
 
     const {user, isLoading, isError} = useAuth()
 
     if(isLoading){
-        return (<div>Loading...</div>)
+        return <Loading />
     }
 
     if(isError){
-        return (<div>Authentication Failed Try Again Or Login Again</div>)
+        return (<div className="h-full flex justify-center items-center text-2xl">Login To Access Full Features...</div>)
     }
 
     if(!user){
@@ -19,7 +20,7 @@ function Protected(){
 
     return (
         <>
-        <Outlet/>
+            <Outlet/>
         </>
     )
 }

@@ -44,21 +44,21 @@ function UpdateAccountDetails() {
     
     return (
         <>
-        <div className="border p-2 rounded w-min">
+        <div className=" p-2 rounded w-min">
             <div className="">
                 <form onSubmit={handleSubmit(submitAccountDetails)}>
                     <div>
-                        <Input {...register("username")} label="Change Username : " placeholder={user?.username} className="border" required={false}/>
-                        <Input {...register("description")} label="Change Description : " placeholder={user?.description || "Description"} className="border" required={false}/>
+                        <Input {...register("username")} label="Change Username : " placeholder={user?.username} className="" required={false}/>
+                        <Input {...register("description")} label="Change Description : " placeholder={user?.description || "Description"} className="" required={false}/>
                     </div>
 
                     <div>
-                        <Button type="submit" className="border p-0.5 rounded mt-1" disabled={accountDetailsMutation.isPending}>{accountDetailsMutation.isPending ? "Updating..." : "Update"}</Button>
+                        <Button type="submit" className=" p-0.5 rounded mt-1" disabled={accountDetailsMutation.isPending}>{accountDetailsMutation.isPending ? "Updating..." : "Update"}</Button>
                     </div>
                 </form>
 
                 {accountDetailsMutation.isError && <div>
-                        <p className='border p-2 rounded'>{accountDetailsMutation.error.response.data.message}</p>
+                        <p className=' p-2 rounded'>{accountDetailsMutation.error.response.data.message}</p>
                     </div>}
 
                 {accountDetailsMutation.isSuccess && <div>

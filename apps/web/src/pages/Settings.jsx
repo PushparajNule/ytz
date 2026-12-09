@@ -3,7 +3,7 @@ import { NavLink, Outlet } from "react-router"
 function Settings() {
     return (
     <div className="flex h-full w-full">
-        <div className="border w-max h-full p-2 rounded">
+        <div className=" w-max h-full p-2 rounded">
             <NavLink to={`/settings/update-account`}>
                 <div>
                     Account

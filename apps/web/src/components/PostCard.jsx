@@ -5,7 +5,7 @@ function PostCard({src, alt="Thumbnail", title, avatar, owner, to, views, classN
 
     return (
         <>
-        <div className='w-max mt-4 hover:bg-gray-300 p-2 rounded'>
+        <div className='w-max mt-4 hover:bg-hover p-2 rounded border border-background-main hover:border hover:border-gray-400'>
             <NavLink to={to}>
                 <div>
                     <Icon src={src} alt={alt} className={`${className} rounded-sm`}/>

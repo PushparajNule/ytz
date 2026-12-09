@@ -3,11 +3,15 @@ import { useAuth } from "../../features/AuthContext";
 
 function Sidebar(){
 
-    const {user} = useAuth()
+    const {user, isLoading} = useAuth()
+
+    if(isLoading){
+        return <></>
+    }
 
     return (
         <>
-            <div className="border w-min h-full p-2">
+            <div className="w-max h-full p-2 border-r border-gray-400">
                 <div>
                     <NavLink to={"/"}> Home </NavLink> 
                 </div>

@@ -103,6 +103,49 @@ const addToPlaylist = AsyncHandler(async (req, res) => {
     res.status(201).json(new ApiResponse(201, null, "Added To Playlist"))
 })
 
+const getPlaylist = AsyncHandler(async (req, res) => {
+
+    const playlistId = req.params.id
+
+    const playlist = await prisma.playList.findUnique({
+        where : {
+            id : playlistId
+        },
+
+        include : {
+            user : {
+                select : {
+                    username : true,
+                    avatar : true
+                }
+            },
+            items : {
+                include : {
+                    post : {
+                        select : {
+                            id : true,
+                            thumbnail : true,
+                            title : true,
+                            views : true,
+                            user : {
+                                select : {
+                                    username : true,
+                                    avatar : true
+                                }
+                            }
+                        },
+                    },
+                },
+                orderBy : {
+                    addedAt : "desc"
+                }
+            }
+        }
+    })
+
+    res.status(200).json(new ApiResponse(200, playlist, "Playlist Fetched"))
+})
+
 const getAllPlaylistsByUser = AsyncHandler(async (req, res) => {
 
     const userId = req.params.id
@@ -112,12 +155,25 @@ const getAllPlaylistsByUser = AsyncHandler(async (req, res) => {
             userId :  userId
         },
 
+        include : {
+            items : {
+                select : {
+                    post : {
+                        select : {
+                            thumbnail : true
+                        }
+                    }
+                },
+                orderBy : {
+                    addedAt : "desc"
+                }
+            }
+        },
+
         orderBy : {
-            createdAt : "desc"
+            updatedAt : "desc"
         }
     })
-
-    console.log(userId)
 
     res.status(200).json(new ApiResponse(200, playlists, "User Playlists Fetched"))
 })
@@ -140,40 +196,6 @@ const getAllPublicPlaylistsByUser = AsyncHandler(async (req, res) => {
     console.log(userId)
 
     res.status(200).json(new ApiResponse(200, playlists, "User Playlists Fetched"))
-})
-
-const getPostsInPlaylist = AsyncHandler(async (req, res) => {
-
-    const playlistId = req.params.id
-
-    const posts = await prisma.playListItem.findMany({
-        where : {
-            playlistId : playlistId
-        },
-
-        include : {
-            post : {
-                select : {
-                    id : true,
-                    thumbnail : true,
-                    title : true,
-                    views : true,
-                    user : {
-                        select : {
-                            username : true,
-                            avatar : true
-                        }
-                    }
-                },
-            }
-        },
-
-        orderBy : {
-            addedAt : "desc"
-        }
-    })
-
-    res.status(200).json(new ApiResponse(200, posts, "Posts In Playlist Fetched"))
 })
 
 const deletePlaylist = AsyncHandler(async (req, res) => {
@@ -207,4 +229,4 @@ const removeFromPlaylist = AsyncHandler(async (req, res) => {
     res.status(200).json(new ApiResponse(200, null, "Post Removed From Playlist"))
 })
 
-export {addToWatchLater, getWatchLater, removeFromWatchLater, createPlaylist, addToPlaylist, getAllPlaylistsByUser, getPostsInPlaylist, deletePlaylist, removeFromPlaylist, getAllPublicPlaylistsByUser}
+export {addToWatchLater, getWatchLater, removeFromWatchLater, createPlaylist, addToPlaylist, getPlaylist, getAllPlaylistsByUser, deletePlaylist, removeFromPlaylist, getAllPublicPlaylistsByUser}

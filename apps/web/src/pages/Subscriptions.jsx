@@ -3,7 +3,7 @@ import Icon from "../components/Icon"
 import { useAuth } from "../features/AuthContext"
 import postApi from "../api/post.api"
 import { useQuery } from "@tanstack/react-query"
-import { PostCard } from "../components"
+import { Loading, PostCard } from "../components"
 
 function Subscription(){
 
@@ -24,35 +24,37 @@ function Subscription(){
     })
 
     if(isLoading){
-        return <div>Loading...</div>
+        return <Loading/>
     }
 
     return (
-        <>
-        <div className="flex border p-2 rounded">
-            {user && subscriptions?.map((channel) => (
-                <NavLink to={`/${channel?.channel?.username}/channel`} key={channel?.channelId}>
-                    <div className="pl-4">
-                        <div className="">
-                            <Icon src={channel?.channel?.avatar} className="w-20 h-20"/>
-                        </div>
+        <div>
+            <div className="flex overflow-scroll scrollbar-none p-2 rounded border border-gray-400">
+                {user && subscriptions?.map((channel) => (
+                    <NavLink to={`/${channel?.channel?.username}/channel`} key={channel?.channelId}>
+                        <div className="pl-4">
+                            <div className="hover:border-2 hover:border-gray-400 border-2 border-black rounded-full">
+                                <Icon src={channel?.channel?.avatar} className="w-20 h-20"/>
+                            </div>
 
-                        <div className="flex justify-center">
-                            {channel?.channel?.username}
+                            <div className="flex justify-center">
+                                {channel?.channel?.username}
+                            </div>
                         </div>
+                    </NavLink>
+                ))}
+            </div>
+
+            <div className="p-4 rounded max-h-[78vh] overflow-scroll scrollbar-none ">
+                <div className="grid grid-cols-3 gap-10">
+                    {posts && posts.map((post) => (
+                    <div key={post?.id} >
+                        <PostCard src={post?.thumbnail} title={post?.title} avatar={post?.user?.avatar} owner={post?.user?.username} to={`/post/${post?.id}`} views={post?.views.length} />
                     </div>
-                </NavLink>
-            ))}
-        </div>
-
-        <div className="border h-min p-2 mt-1 rounded flex flex-wrap justify-evenly">
-            {posts && posts.map((post) => (
-                <div key={post?.id}>
-                    <PostCard src={post?.thumbnail} title={post?.title} avatar={post?.user?.avatar} owner={post?.user?.username} to={`/post/${post?.id}`} views={post?.views.length} />
+                    ))}
                 </div>
-            ))}
+            </div>
         </div>
-        </>
     )
 }
 

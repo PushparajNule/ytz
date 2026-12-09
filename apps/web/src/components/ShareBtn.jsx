@@ -1,3 +1,4 @@
+import Button from "./Button";
 
 function ShareBtn(postId) {
 
@@ -17,7 +18,7 @@ function ShareBtn(postId) {
     }
 
     return (
-        <button onClick={sharePost}>Share</button>
+        <Button onClick={sharePost}>Share</Button>
     )
 }
 

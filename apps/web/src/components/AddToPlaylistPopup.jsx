@@ -47,7 +47,7 @@ function AddToPlaylistPopup({isOpen, onClose, addedToPlaylists, postId}){
 
         payload.playlistId = playlistId
         payload.postId = postId
-        console.log(payload)
+
         addToPlaylistMutation.mutate(payload)
     }
 
@@ -75,7 +75,7 @@ function AddToPlaylistPopup({isOpen, onClose, addedToPlaylists, postId}){
 
         payload.playlistId = playlistId
         payload.postId = postId
-        console.log(payload)
+
         removeFromPlaylistMutation.mutate(payload)
     }
 
@@ -92,29 +92,30 @@ function AddToPlaylistPopup({isOpen, onClose, addedToPlaylists, postId}){
     }
 
     return (
-        <div className="border p-2 rounded absolute">
+        <div className="fixed top-[80%] p-4 h-min w-[20vw] z-50 bg-background-1 text-white">
             <div className="flex w-full justify-between">
-                <div className="pr-2">
+                <div>
                     Add To Playlists
                 </div>
 
-                <Button onClick={() => onClose()} className="hover:bg-red-200 rounded pl-2 pr-2">x</Button>
+                <Button onClick={() => onClose()} className="rounded pl-1 pr-1">Close</Button>
             </div>
 
             <div>
                 {playlists && playlists.map((playlist) => (
-                    <div key={playlist.id} className="w-full p-1 items-center justify-evenly flex">
-                        <div className="text-xm hover:bg-amber-200 rounded pl-1 pr-1">
-                            {addedToPlaylists.some((item) => item.playlistId == playlist.id) ? <Button onClick={() => removeFromPlaylist(playlist.id)} disabled={removeFromPlaylistMutation.isPending}>-</Button> : <Button onClick={() => addToPlaylist(playlist.id)} disabled={addToPlaylistMutation.isPending}>+</Button>}
+                    <div key={playlist.id} className="w-full p-1 items-center justify-between flex">
+                        <div className="text-sm rounded pl-1 pr-1 w-1/3 flex justify-center">
+                            {addedToPlaylists.some((item) => item.playlistId == playlist.id) ? <Button onClick={() => removeFromPlaylist(playlist.id)} disabled={removeFromPlaylistMutation.isPending}>{removeFromPlaylistMutation.isPending && removeFromPlaylistMutation.variables.playlistId == playlist.id ? 'Removing...' : 'Remove'}</Button> : <Button onClick={() => addToPlaylist(playlist.id)} disabled={addToPlaylistMutation.isPending}>{addToPlaylistMutation.isPending && addToPlaylistMutation.variables.playlistId == playlist.id ? 'Adding...' : 'Add'}</Button>}
                         </div>
-                        
-                        <div className="text-xm">
+
+                        <div className="w-2/3 flex justify-center p-1">
                             {playlist.title}
                         </div>
 
-                        <div className="text-xs">
+                        <div className="text-xs -l -r rounded w-1/3 flex justify-center">
                             {playlist.status}
                         </div>
+
                     </div>
                 ))}
             </div>

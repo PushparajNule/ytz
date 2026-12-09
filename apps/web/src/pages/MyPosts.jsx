@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import postApi from "../api/post.api";
-import { PostCard } from "../components";
+import { Loading, PostCard } from "../components";
 import { useParams } from "react-router";
 import subsApi from "../api/subs.api";
 import { useAuth } from "../features/AuthContext";
@@ -32,16 +32,16 @@ function MyPosts() {
     })
 
     if(isLoading){
-        return <div>Loading Posts...</div>
+        return <Loading text={"Posts"}/>
     }
 
     if(posts.length == 0){
-        return <div>No Posts Uploaded Yet...</div>
+        return <div className="h-full flex justify-center items-center text-2xl">No Posts Uploaded Yet...</div>
     }
 
     return (
         <>
-        <div className="flex flex-wrap justify-evenly">
+        <div className="grid grid-cols-4 gap-2 p-2">
             {posts && posts.map((post) => (
                 <div key={post?.id}>
                     <PostCard src={post?.thumbnail} alt={post?.title} title={post?.title} owner={post?.user?.username} avatar={post?.user?.avatar} to={`/post/${post?.id}`} views={post?.views.length} className={`h-60 w-100`} />

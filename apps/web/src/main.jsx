@@ -24,10 +24,10 @@ const route = createBrowserRouter(
         <Route path='liked-posts' element={<LikedPosts/>}/>
       </Route>
 
-      <Route path='/post/:postId' element={<Post/>} />
       <Route path='/playlist/:playlistId' element={<PlaylistPosts/>}/>
 
       <Route element={<Protected/>}>
+        <Route path='/post/:postId' element={<Post/>} />
         <Route path='subscriptions' element={<Subscriptions/>}/>
         <Route path='/:username/account' element={<Account/>}/>
         <Route path='/playlists' element={<Playlists/>}/>

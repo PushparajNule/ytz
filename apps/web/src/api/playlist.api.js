@@ -17,16 +17,16 @@ class PlaylistApi{
         return api.post(`/playlist/createPlaylist`, payload)
     }
 
+    getPlaylist(id){
+        return api.get(`/playlist/getPlaylist/${id}`)
+    }
+
     addToPlaylist(payload){
         return api.post(`/playlist/addToPlaylist`, payload)
     }
 
     getAllPlaylistsByUser(id){
         return api.get(`/playlist/getAllPlaylistsByUser/${id}`)
-    }
-
-    getPostsInPlaylist(id){
-        return api.get(`/playlist/getPostsInPlaylist/${id}`)
     }
 
     deletePlaylist(payload){

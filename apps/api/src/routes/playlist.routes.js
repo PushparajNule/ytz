@@ -1,4 +1,4 @@
-import { addToWatchLater, getWatchLater, removeFromWatchLater, createPlaylist, addToPlaylist, getAllPlaylistsByUser, getPostsInPlaylist, deletePlaylist, removeFromPlaylist, getAllPublicPlaylistsByUser } from "../controllers/playlist.controllers.js";
+import { addToWatchLater, getWatchLater, removeFromWatchLater, createPlaylist, addToPlaylist, getAllPlaylistsByUser, deletePlaylist, removeFromPlaylist, getAllPublicPlaylistsByUser, getPlaylist } from "../controllers/playlist.controllers.js";
 import express from "express";
 import authMiddleware from '../middlewares/auth.middleware.js';
 import { validateRequest } from '../middlewares/validateRequest.js';
@@ -17,11 +17,11 @@ route.post("/createPlaylist", authMiddleware, validateRequest(createPlaylistSche
 
 route.post("/addToPlaylist", authMiddleware, validateRequest(addToPlaylistSchema), checkPlaylistOwnerShip, addToPlaylist)
 
+route.get("/getPlaylist/:id", validateRequest(paramSchema, "params"), getPlaylist)
+
 route.get("/getAllPlaylistsByUser/:id", authMiddleware, validateRequest(paramSchema, "params"), getAllPlaylistsByUser)
 
 route.get("/getAllPublicPlaylistsByUser/:id", validateRequest(paramSchema, "params"), getAllPublicPlaylistsByUser)
-
-route.get("/getPostsInPlaylist/:id", validateRequest(paramSchema, "params"), getPostsInPlaylist)
 
 route.delete("/deletePlaylist", authMiddleware, validateRequest(deletePlaylistSchema), checkPlaylistOwnerShip, deletePlaylist)
 

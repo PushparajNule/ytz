@@ -56,24 +56,24 @@ function CreatePost(){
         <>
         <div>
             <form onSubmit={handleSubmit(submitPost)}>
-                <Input {...register("video")} type="file" accept="video/*" error={postMutation.error} label="Select File To Post : " className="border p-1"/>
-                <Input {...register("thumbnail")} type="file" accept="image/*" error={postMutation.error} label="Select Thumbnail For Post : " required={false} className="border p-1"/>
+                <Input {...register("video")} type="file" accept="video/*" error={postMutation.error} label="Select File To Post : " className=" p-1"/>
+                <Input {...register("thumbnail")} type="file" accept="image/*" error={postMutation.error} label="Select Thumbnail For Post : " required={false} className=" p-1"/>
 
-                <Input {...register("title")} type="text" error={postMutation.error} label="Title Of The Post : " className="border"/>
-                <Input {...register("description")} type="text" error={postMutation.error} label="Description Of The Post : " required={false} className="border"/>
+                <Input {...register("title")} type="text" error={postMutation.error} label="Title Of The Post : " className=""/>
+                <Input {...register("description")} type="text" error={postMutation.error} label="Description Of The Post : " required={false} className=""/>
                 <div>
                     <label>Status Of The Post : </label>
                     <div>
-                        <input {...register("status")} type="radio" value="PUBLIC" error={postMutation.error} className="border p-1 mr-2"/>
+                        <input {...register("status")} type="radio" value="PUBLIC" error={postMutation.error} className=" p-1 mr-2"/>
                         <label>PUBLIC</label>
                     </div>
                     
                     <div>
-                        <input {...register("status")} type="radio" value="PRIVATE" error={postMutation.error} className="border p-1 mr-2"/>
+                        <input {...register("status")} type="radio" value="PRIVATE" error={postMutation.error} className=" p-1 mr-2"/>
                         <label>PRIVATE</label>
                     </div>
                 </div>
-                <Button type="submit" disabled={postMutation.isPending} className="p-0.5 mt-2 border rounded">{postMutation.isPending ? "Publishing..." : "Publish"}</Button>
+                <Button type="submit" disabled={postMutation.isPending} className="p-0.5 mt-2  rounded">{postMutation.isPending ? "Publishing..." : "Publish"}</Button>
             </form>
         </div>
         </>

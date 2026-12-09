@@ -10,6 +10,7 @@ import VideoPlayer from "./VideoPlayer"
 import { useEffect, useRef, useState } from "react"
 import playlistApi from "../api/playlist.api"
 import AddToPlaylistPopup from "./AddToPlaylistPopup"
+import Loading from "./Loading"
 
 function Post() {
 
@@ -157,6 +158,12 @@ function Post() {
 
     const createProgressMutation = useMutation({
         mutationFn : postApi.createWatchHistory,
+
+        onSuccess : () => {
+            queryClient.invalidateQueries({
+                queryKey : ["history", user.id]
+            })
+        },
 
         onError : (error) => {
             error.response.data.errors
@@ -325,26 +332,26 @@ function Post() {
     const [isPlaylistOpen, setIsPlaylistOpen] = useState(false)
 
     if(isLoading || progressLoading){
-        return <div>Loading Post...</div>
+        return <Loading text={"Post"}/>
     }
 
     return (
         <>
-        <div className="flex h-full">
-            <div className="w-full border p-2 rounded h-full">
-                <div className="">
+        <div className="p-2 grid grid-cols-[70%_30%] h-full">
+            <div className="w-full p-2 rounded border h-full border-gray-400 overflow-scroll scrollbar-none">
+                <div className="mt-4">
                     <div className="w-full flex justify-center bg-black rounded-xl">
                         <VideoPlayer videoUrl={post?.video} thumbnailUrl={post?.thumbnail} videoRef={setVideo}/>
                     </div>
 
-                    <div>
+                    <div className="mt-2 p-2 text-2xl">
                         {post && post?.title}
                     </div>
 
                     <div className="flex mt-4">
                         <div className="flex justify-center items-center w-max">
                             <div className="mr-2">
-                                <Icon src={post?.user?.avatar} alt="Avatar" className="h-16 w-24" />
+                                <Icon src={post?.user?.avatar} alt="Avatar" className="h-16 w-24"/>
                             </div>
 
                             <div>
@@ -380,42 +387,42 @@ function Post() {
                             </div>
 
                             <div>
-                                <Button onClick={() => setIsPlaylistOpen(true)} className="pr-2">Save To Playlist</Button>
-                                <div>
+                                <Button onClick={() => setIsPlaylistOpen(true)} className="">Save To Playlist</Button>
                                     {isPlaylistOpen && <AddToPlaylistPopup isOpen={isPlaylistOpen} onClose={() => setIsPlaylistOpen(false)} addedToPlaylists={post.addedToPlaylist} postId={postId} />}
-                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div className=" mt-2">
-                    <div className="">
+                <div className="mt-4 bg-background-1 p-4">
+                    <div>
+                        <div className="flex justify-between">
                             <div>
                                 Views : {post?.viewCount}
                             </div>
 
                             <div>
-                            {post?.likeCount} Likes
-                        </div>
+                                Likes : {post?.likeCount}
+                            </div>
 
-                        <div>
-                            {post?.dislikeCount} Dislikes
-                        </div>
+                            <div>
+                                Dislikes : {post?.dislikeCount}
+                            </div>
 
-                        <div>
-                            {post && post?.createdAt}
+                            <div>
+                                Uploaded On : {post && post?.createdAt.split("T")[0]}
+                            </div>
                         </div>
                     </div>
 
-                    <div>
-                        {post && post?.description == null ? "No Description" : post?.description}
+                    <div className="mt-4">
+                        Description : {post && post?.description == null ? "No Description" : post?.description}
                     </div>
                 </div>
             </div>
 
-            <div className="flex-1/2 w-full border p-2 rounded ml-1 h-full">
-                <div>
+            <div className="border border-gray-400 p-2 rounded ml-2 h-full">
+                <div className="flex justify-center">
                     <div>
                         More Posts From {post?.user?.username}
                     </div>

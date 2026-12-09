@@ -3,6 +3,7 @@ import subsApi from "../api/subs.api";
 import Icon from "../components/Icon"
 import { NavLink, Outlet, useParams } from "react-router"
 import { useAuth } from "../features/AuthContext.jsx";
+import Loading from "../components/Loading.jsx";
 
 function Channel() {
 
@@ -25,12 +26,12 @@ function Channel() {
     })
 
     if(isLoading || channelLoading){
-        return <div className="flex justify-center items-center">Loading...</div>
+        return <Loading />
     }
 
     return (
         <div>
-            {user?.coverImage && <div className="w-full h-60">
+            {user?.coverImage && <div className="w-full h-[50vh] p-2">
                 <Icon src={user?.coverImage} alt="CoverImage" className="w-full h-full rounded-xl" />
             </div>}
 
@@ -44,35 +45,35 @@ function Channel() {
                         {user?.username}
                     </div>
 
-                    <div className="w-full">
+                    <div className="w-full mt-2">
                         {user?.subscriberCount} Subscribers
                     </div>
 
-                    <div className="w-full">
+                    <div className="w-full mt-2">
                         {user?.description || "No Description"}
                     </div>
                 </div>
             </div>
 
-            <div className="mt-4 pb-4 border-b">
-                <NavLink to={`/${user?.username}/channel/playlists`} className={`pr-4`}>
+            <div className="mt-4 p-2 text-xl flex justify-evenly">
+                <NavLink to={`/${user?.username}/channel/playlists`} className={`border-b rounded-xl pl-4 pr-4 hover:bg-hover p-2`}>
                     PlayLists
                 </NavLink>
 
-                <NavLink to={`/${user?.username}/channel/my-posts`} className={`pr-4`}>
+                <NavLink to={`/${user?.username}/channel/my-posts`} className={`border-b rounded-xl pl-4 pr-4 hover:bg-hover p-2`}>
                     Posts
                 </NavLink>
 
-                {isOwner && <NavLink to={`/${user?.username}/channel/liked-posts`} className={`pr-4`}>
+                {isOwner && <NavLink to={`/${user?.username}/channel/liked-posts`} className={`border-b rounded-xl pl-4 pr-4 hover:bg-hover p-2`}>
                     Liked Posts
                     </NavLink>}
 
-                {isOwner && <NavLink to={`/settings/update-account`}>
+                {isOwner && <NavLink to={`/settings/update-account`} className={`border-b rounded-xl pl-4 pr-4 hover:bg-hover p-2`}>
                     Edit Channel
                     </NavLink>}
             </div>
 
-            <div className="mt-4">
+            <div className="mt-4 border-t">
                 <Outlet/>
             </div>
         </div>

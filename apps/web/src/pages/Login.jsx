@@ -52,14 +52,14 @@ function Login() {
                     <NavLink to={"/signup"} className={`underline`}>Register Here...</NavLink>
                 </div>
 
-                <div className="border p-3 w-min">
-                    <Input {...register("identifier")} label="username or email : " placeholder="username or email" className="border"/>
-                    <Input {...register("password")} label="password : " placeholder="password" className="border"/>
+                <div className=" p-3 w-min">
+                    <Input {...register("identifier")} label="username or email : " placeholder="username or email" className=""/>
+                    <Input {...register("password")} label="password : " placeholder="password" className=""/>
 
-                    <Button type="submit" className="border" disabled={loginMutation.isPending} >{loginMutation.isPending ? "Logging In..." : "Login"}</Button>
+                    <Button type="submit" className="" disabled={loginMutation.isPending} >{loginMutation.isPending ? "Logging In..." : "Login"}</Button>
 
                     {loginMutation.isError && <div>
-                            <p className='border p-2 rounded'>{loginMutation.error.response.data.errors}</p>
+                            <p className=' p-2 rounded'>{loginMutation.error.response.data.errors}</p>
                         </div>}
                 </div>
             </form>

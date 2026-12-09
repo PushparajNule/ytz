@@ -13,5 +13,6 @@ import VideoPlayer from "./VideoPlayer.jsx"
 import ListPopup from "./ListPopup.jsx"
 import PlaylistCard from "./PlaylistCard.jsx"
 import AddToPlaylistPopup from "./AddToPlaylistPopup.jsx"
+import Loading from "./Loading.jsx"
 
-export {Footer, Header, Sidebar, Logo, Button, SearchBar, Input, Popup, PostCard, ShareBtn, VideoPlayer, ListPopup, PlaylistCard, AddToPlaylistPopup}
+export {Footer, Header, Sidebar, Logo, Button, SearchBar, Input, Popup, PostCard, ShareBtn, VideoPlayer, ListPopup, PlaylistCard, AddToPlaylistPopup, Loading}

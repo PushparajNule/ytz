@@ -46,12 +46,12 @@ function UpdateAvatar() {
 
             <div className="p-1 m-2">
                 <form onSubmit={handleSubmit(submitAvatar)}>
-                    <Input type="file" {...register("avatar")} accept="image/*" label="Choose New Avatar" className="border hover:cursor-pointer"/>
-                    <Button className="border rounded p-1 mt-1">{avatarMutation.isPending ? "Updating..." : "Update"}</Button>
+                    <Input type="file" {...register("avatar")} accept="image/*" label="Choose New Avatar" className=" hover:cursor-pointer"/>
+                    <Button className=" rounded p-1 mt-1">{avatarMutation.isPending ? "Updating..." : "Update"}</Button>
                 </form>
 
                 {avatarMutation.isError && <div>
-                        <p className='border p-2 rounded'>{avatarMutation.error.response.data.message}</p>
+                        <p className=' p-2 rounded'>{avatarMutation.error.response.data.message}</p>
                     </div>}
 
                 {avatarMutation.isSuccess && <div>

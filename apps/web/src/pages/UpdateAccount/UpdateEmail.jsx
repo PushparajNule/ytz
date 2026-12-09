@@ -43,19 +43,19 @@ function UpdateEmail() {
 
     return (
         <>
-        <div className="border p-2 rounded w-min mt-2">
+        <div className=" p-2 rounded w-min mt-2">
             <div>
                 <form onSubmit={handleSubmit(submitEmail)}>
                     <div>
-                        <Input {...register("newEmail")} label="Change Email : " placeholder={user?.email} className="border"/>
+                        <Input {...register("newEmail")} label="Change Email : " placeholder={user?.email} className=""/>
                     </div>
 
                     <div>
-                        <Button type="submit" className="border p-0.5 rounded mt-1" disabled={emailMutation.isPending}>{emailMutation.isPending ? "Updating..." : "Update"}</Button>
+                        <Button type="submit" className=" p-0.5 rounded mt-1" disabled={emailMutation.isPending}>{emailMutation.isPending ? "Updating..." : "Update"}</Button>
                     </div>
 
                     {emailMutation.isError && <div>
-                        <p className='border p-2 rounded'>{emailMutation.error.response.data.message}</p>
+                        <p className=' p-2 rounded'>{emailMutation.error.response.data.message}</p>
                     </div>}
 
                 {emailMutation.isSuccess && <div>
