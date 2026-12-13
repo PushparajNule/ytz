@@ -3,7 +3,7 @@ import './index.css'
 import App from './App.jsx'
 import {createBrowserRouter, createRoutesFromElements, Navigate, Route} from 'react-router'
 import { RouterProvider } from 'react-router/dom'
-import {Account, Appearance, Channel, CreatePlaylist, CreatePost, Home, LikedPosts, Login, Logout, MyPosts, PlaylistPosts, Playlists, Post, PrivacyPolicy, Settings, Signup, Subscriptions, UpdateAccount, UpdateAccountDetails, UpdateAvatar, UpdateCoverImage, UpdateEmail, UpdatePassword} from './pages'
+import {Account, Appearance, Channel, CreatePlaylist, CreatePost, Home, LikedPosts, Login, Logout, MyPosts, PlaylistPosts, Playlists, Post, PrivacyPolicy, SearchResults, Settings, Signup, Subscriptions, UpdateAccount, UpdateAccountDetails, UpdateAvatar, UpdateCoverImage, UpdateEmail, UpdatePassword, WatchHistory, WatchLater} from './pages'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { AuthProvider } from './features/AuthContext.jsx'
 import Protected from './features/Protected.jsx'
@@ -11,11 +11,14 @@ import Protected from './features/Protected.jsx'
 const route = createBrowserRouter(
   createRoutesFromElements(
     <Route path='/' element={<App/>} >
-      <Route index element={<Home/>}/>
+      <Route index element={<Navigate to={`/home`}/>}/>
+      <Route path='/home' element={<Home/>}/>
       <Route path='/privacy-policy' element={<PrivacyPolicy/>}/>
 
       <Route path='/signup' element={<Signup/>}/>
       <Route path='/login' element={<Login/>}/>
+
+      <Route path='/search' element={<SearchResults/>}/>
 
       <Route path='/:username/channel' element={<Channel/>}>
         <Route index element={<Navigate to={"playlists"} />}/>
@@ -29,7 +32,13 @@ const route = createBrowserRouter(
       <Route element={<Protected/>}>
         <Route path='/post/:postId' element={<Post/>} />
         <Route path='subscriptions' element={<Subscriptions/>}/>
-        <Route path='/:username/account' element={<Account/>}/>
+        <Route>
+          <Route path='/:username/account' element={<Account/>}/>
+          <Route path='/:username/account/history' element={<WatchHistory/>}/>
+          <Route path='/:username/account/playlists' element={<Playlists/>}/>
+          <Route path='/:username/account/watchLater' element={<WatchLater/>}/>
+          <Route path='/:username/account/likedPosts' element={<LikedPosts/>}/>
+        </Route>
         <Route path='/playlists' element={<Playlists/>}/>
 
         <Route path='settings' element={<Settings/>}>

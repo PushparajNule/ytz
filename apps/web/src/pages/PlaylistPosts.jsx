@@ -42,7 +42,7 @@ function PlaylistPosts() {
                 </div>
 
                 <div className="flex justify-evenly items-center mt-4">
-                    <div className="flex items-center justify-between mt-2 w-[8vw]">
+                    <div className="flex items-center justify-between mt-2 w-[10vw]">
                         <div className="pr-2">
                             <Icon src={playlist.user.avatar} className="h-14 w-14" />
                         </div>
@@ -61,9 +61,9 @@ function PlaylistPosts() {
                             last Updated : {playlist.items[0].addedAt.split("T")[0]}
                         </div>
 
-                        <div>
+                        {user.id == playlist.userId && <div>
                             Edit Playlist
-                        </div>
+                        </div>}
                     </div>
                 </div>
 

@@ -4,6 +4,7 @@ import { prisma } from "../db/db.js";
 import ApiError from "../utils/ApiError.js";
 import ApiResponse from "../utils/ApiResponse.js";
 import AsyncHandler from "../utils/AsyncHandler.js";
+import SyncTypesense from "../services/search/SyncTypesense.js";
 
 const createPost = AsyncHandler(async (req, res) => {
     const {status, title, description} = req.body
@@ -64,6 +65,8 @@ const createPost = AsyncHandler(async (req, res) => {
         }
     })
 
+    await SyncTypesense(post.id)
+
     res.status(201).json(new ApiResponse(201, post, "Post Created"))
 })
 
@@ -92,6 +95,8 @@ const updatePost = AsyncHandler(async (req, res) => {
             ...(thumbnailPublicURL !== undefined && {thumbnailPublicURL})
         }
     })
+
+    await SyncTypesense(postId)
 
     res.status(200).json(new ApiResponse(200, post, "Post Updated"))
 })
@@ -283,6 +288,8 @@ const deletePost = AsyncHandler(async (req, res) => {
     await prisma.post.delete({
         where : postId
     })
+
+    await SyncTypesense(postId)
 
     res.status(200).json(new ApiResponse(200, null, "Post Deleted Successfully"))
 })

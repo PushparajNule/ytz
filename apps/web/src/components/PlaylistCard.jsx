@@ -6,7 +6,7 @@ import playlistIcon from "../assets/playlist.png"
 function PlaylistCard({src=playlistImage, alt = "Playlist", to, title, status, totalVids}) {
 
     return (
-        <div className="w-max mt-4 hover:bg-hover p-2 rounded-xl border border-background-main hover:border-gray-400 hover:border">
+        <div className="w-max mt-4 hover:bg-hover p-2 rounded border border-background-main hover:border-gray-400 hover:border">
             <NavLink to={to}>
                 <div>
                     <Icon src={src} alt={alt} className='h-60 w-100 rounded-sm'/>

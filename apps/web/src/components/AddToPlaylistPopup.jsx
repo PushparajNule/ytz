@@ -93,9 +93,9 @@ function AddToPlaylistPopup({isOpen, onClose, addedToPlaylists, postId}){
 
     return (
         <div className="fixed top-[80%] p-4 h-min w-[20vw] z-50 bg-background-1 text-white">
-            <div className="flex w-full justify-between">
-                <div>
-                    Add To Playlists
+            <div className="flex w-full justify-between items-center">
+                <div className="border-b">
+                    Your Playlists
                 </div>
 
                 <Button onClick={() => onClose()} className="rounded pl-1 pr-1">Close</Button>
@@ -118,6 +118,10 @@ function AddToPlaylistPopup({isOpen, onClose, addedToPlaylists, postId}){
 
                     </div>
                 ))}
+
+                {playlists.length == 0 && <div>
+                        You Dont Have Playlists...
+                    </div>}
             </div>
         </div>
     )

@@ -13,7 +13,7 @@ function Sidebar(){
         <>
             <div className="w-max h-full p-2 border-r border-gray-400">
                 <div>
-                    <NavLink to={"/"}> Home </NavLink> 
+                    <NavLink to={"/home"}> Home </NavLink> 
                 </div>
 
                 <div>

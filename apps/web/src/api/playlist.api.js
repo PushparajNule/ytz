@@ -29,6 +29,10 @@ class PlaylistApi{
         return api.get(`/playlist/getAllPlaylistsByUser/${id}`)
     }
 
+    getAllPublicPlaylistsByUser(id){
+        return api.get(`playlist/getAllPublicPlaylistsByUser/${id}`)
+    }
+
     deletePlaylist(payload){
         return api.delete(`/playlist/deletePlaylist`, payload)
     }

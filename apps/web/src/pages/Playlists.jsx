@@ -18,8 +18,13 @@ function Playlists(){
         queryFn : async () => {
             try {
                 const channel = await subsApi.getChannel(username);
-                const res = await playlistApi.getAllPlaylistsByUser(channel?.data?.data?.id);
-                return res?.data?.data;
+                if(isOwner){
+                    const res = await playlistApi.getAllPlaylistsByUser(channel?.data?.data?.id);
+                    return res?.data?.data;
+                } else {
+                    const res = await playlistApi.getAllPublicPlaylistsByUser(channel?.data?.data?.id)
+                    return res?.data?.data;
+                }
             } catch (error) {
                 throw error
             }
@@ -38,7 +43,7 @@ function Playlists(){
                 </div>
             </NavLink>}
 
-            {!playlists && <div>No Playlists Created Yet...</div>}
+            {playlists.length == 0 && <div className="h-full flex justify-center items-center text-2xl">No Playlists Created Yet...</div>}
             
             <div className="grid grid-cols-4 gap-10 p-4 justify-evenly">
                 {playlists && playlists.map((playlist) => (

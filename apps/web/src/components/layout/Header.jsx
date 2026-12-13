@@ -16,11 +16,11 @@ function Header(){
     return (
         <>
             <div className="flex p-4 justify-between items-center w-full">
-                <div>
+                <div className="">
                     <Logo/>
                 </div>
 
-                <div className="flex w-[50%] justify-between items-center">
+                <div className="flex w-[60%] justify-between items-center">
                     <div className="">
                         <div className=" rounded-2xl p-1 pl-6 pr-6">
                             <SearchBar/>

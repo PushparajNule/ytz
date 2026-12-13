@@ -27,13 +27,17 @@ function Subscription(){
         return <Loading/>
     }
 
+    if(posts.length == 0){
+        return <div className="h-full flex justify-center items-center text-2xl">You Have No Subscriptions...</div>
+    }
+
     return (
         <div>
-            <div className="flex overflow-scroll scrollbar-none p-2 rounded border border-gray-400">
+            <div className="flex overflow-scroll scrollbar-none p-2 border-b border-hover">
                 {user && subscriptions?.map((channel) => (
                     <NavLink to={`/${channel?.channel?.username}/channel`} key={channel?.channelId}>
                         <div className="pl-4">
-                            <div className="hover:border-2 hover:border-gray-400 border-2 border-black rounded-full">
+                            <div className="hover:border-2 hover:border-gray-400 border-2 border-background-main rounded-full">
                                 <Icon src={channel?.channel?.avatar} className="w-20 h-20"/>
                             </div>
 

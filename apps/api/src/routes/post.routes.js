@@ -5,6 +5,7 @@ import { validateRequest } from '../middlewares/validateRequest.js';
 import { createPostSchema, paramSchema, updatePostSchema } from '../validators/post.schema.js';
 import { diskUpload } from '../utils/Multer.js';
 import checkPostOwnership from '../middlewares/post.middleware.js';
+import { search } from '../controllers/search.controllers.js';
 
 const route = express.Router()
 
@@ -48,5 +49,7 @@ route.delete("/deleteWatchHistory/:id", authMiddleware, validateRequest(paramSch
 route.get("/getPostWatchHistory/:id", authMiddleware, validateRequest(paramSchema, "params"), getPostWatchHistory)
 
 route.post("/updatePostViews", authMiddleware, updatePostViews)
+
+route.get("/search", search)
 
 export default route;

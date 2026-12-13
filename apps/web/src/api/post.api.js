@@ -3,7 +3,17 @@ import api from "./client.js";
 class PostApi {
 
     createPost(payload){
-        return api.post("/post/createPost", payload)
+        return api.post("/post/createPost", payload, {
+            onUploadProgress : (event) => {
+                if(event.total){
+                    const percentage = Math.round(
+                        (event.loaded / event.total) * 100
+                    )
+
+                    onprogress?.(percentage)
+                }
+            }
+        })
     }
 
     updatePost(payload){
@@ -76,6 +86,10 @@ class PostApi {
 
     updatePostViews(payload){
         return api.post(`/post/updatePostViews`, payload)
+    }
+
+    search(data){
+        return api.get(`/post/search`, {params : {query : data}})
     }
 }
 

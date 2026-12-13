@@ -3,7 +3,7 @@ import { useAuth } from "../features/AuthContext"
 import postApi from "../api/post.api"
 import { Loading, PostCard } from "../components"
 
-function Home(){
+function    Home(){
 
     const {user, isLoading} = useAuth()
 

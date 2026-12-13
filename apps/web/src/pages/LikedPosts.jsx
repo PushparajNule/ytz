@@ -22,6 +22,10 @@ function LikedPosts(){
     if(isLoading){
         return <Loading/>   
     }
+
+    if(posts.length == 0){
+        return <div className="h-full flex justify-center items-center text-2xl">You Have No Liked Posts</div>
+    }
     return (
         <div className="grid grid-cols-4 gap-2 p-2">
             {posts && posts.map((post) => (

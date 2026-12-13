@@ -188,6 +188,21 @@ const getAllPublicPlaylistsByUser = AsyncHandler(async (req, res) => {
             status : "PUBLIC"
         },
 
+        include : {
+            items : {
+                select : {
+                    post : {
+                        select : {
+                            thumbnail : true
+                        }
+                    }
+                },
+                orderBy : {
+                    addedAt : "desc"
+                }
+            }
+        },
+
         orderBy : {
             createdAt : "desc"
         }

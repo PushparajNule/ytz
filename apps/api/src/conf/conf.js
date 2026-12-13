@@ -17,7 +17,11 @@ const conf = {
     MAILTRAP_PORT : process.env.MAILTRAP_PORT,
     MAILTRAP_USER : process.env.MAILTRAP_USER,
     MAILTRAP_PASSWORD : process.env.MAILTRAP_PASSWORD,
-    REDIS_URL : process.env.REDIS_URL
+    REDIS_URL : process.env.REDIS_URL,
+    TYPESENSE_HOST : process.env.TYPESENSE_HOST,
+    TYPESENSE_PORT : process.env.TYPESENSE_PORT,
+    TYPESENSE_PROTOCOL : process.env.TYPESENSE_PROTOCOL,
+    TYPESENSE_API_KEY : process.env.TYPESENSE_API_KEY
 }
 
 export default conf;
