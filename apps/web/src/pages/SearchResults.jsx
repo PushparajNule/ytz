@@ -25,8 +25,6 @@ function SearchResults(){
         return <Loading/>
     }
 
-    console.log(data)
-
     return (
         <div className="w-full h-full p-2 flex justify-center">
             <div className="w-[90%] flex flex-wrap justify-center">

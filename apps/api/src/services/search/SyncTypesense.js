@@ -49,7 +49,7 @@ const SyncTypesense = async (postId) => {
 
     const document = formatPostDocument(post)
     
-    await typesense.collections.documents().upsert(document)
+    await typesense.collections("posts").documents().upsert(document)
 }
 
 export default SyncTypesense;

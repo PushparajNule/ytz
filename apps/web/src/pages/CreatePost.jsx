@@ -4,13 +4,9 @@ import postApi from "../api/post.api"
 import { useForm } from "react-hook-form"
 import { Input, Button } from "../components"
 import { useNavigate } from "react-router"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 function CreatePost(){
-
-    const {user} = useAuth()
-
-    const [progress, setProgres] = useState(0)
 
     const navigate = useNavigate()
 
@@ -21,7 +17,9 @@ function CreatePost(){
     const queryClient = useQueryClient()
 
     const postMutation = useMutation({
-        mutationFn : postApi.createPost,
+        mutationFn : (payload) => {
+            return postApi.createPost(payload)
+        },
 
         onSuccess : () => {
             queryClient.invalidateQueries({
@@ -52,10 +50,8 @@ function CreatePost(){
             formData.append("thumbnail", data.thumbnail[0])
         }
 
-        postMutation.mutate(formData, setProgres)
+        postMutation.mutate(formData)
     }
-
-    console.log(progress)
 
     return (
         <>

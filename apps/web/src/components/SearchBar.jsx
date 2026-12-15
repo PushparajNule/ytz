@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 import Button from "./Button"
 import { useNavigate } from "react-router"
 
-const useDebounce = (value, delay = 400) => {
+const useDebounce = (value, delay = 200) => {
     const [debounceValue, setDebounceValue] = useState(value)
 
     useEffect(() => {
@@ -32,7 +32,7 @@ function SearchBar(){
     return (
         <div className="flex">
             <div>
-                <input type="text" className="border border-gray-400 hover:border-gray-200 p-1 rounded-xl text-center" placeholder="Search..." value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={() => navigate(`/search?q=${debounceQuery}`)}/>
+                <input type="text" className="border border-gray-400 hover:border-gray-200 p-1 rounded-xl text-center" placeholder="Search..." value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={(e) => e.key == 'Enter' && navigate(`/search?q=${debounceQuery}`)}/>
             </div>
 
             <div>

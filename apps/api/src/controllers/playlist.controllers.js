@@ -208,8 +208,6 @@ const getAllPublicPlaylistsByUser = AsyncHandler(async (req, res) => {
         }
     })
 
-    console.log(userId)
-
     res.status(200).json(new ApiResponse(200, playlists, "User Playlists Fetched"))
 })
 
@@ -229,8 +227,6 @@ const deletePlaylist = AsyncHandler(async (req, res) => {
 const removeFromPlaylist = AsyncHandler(async (req, res) => {
 
     const { playlistId, postId } = req.body
-
-    console.log(req.body)
 
     await prisma.playListItem.delete({
         where : {

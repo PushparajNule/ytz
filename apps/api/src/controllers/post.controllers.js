@@ -181,18 +181,42 @@ const getPost = AsyncHandler(async (req, res) => {
 
 const getAllPosts = AsyncHandler(async (req, res) => {
 
+    const cursor = req.query.query
+
     const posts = await prisma.post.findMany({
-        where : { status : "PUBLIC" },
-        include : { user : {
-            select : {
-                avatar : true,
-                username : true
+        where : { 
+            status : "PUBLIC"
+        },
+
+        include : { 
+            user : {
+                select : {
+                    avatar : true,
+                    username : true
+                }
+            }, 
+            
+            _count : {
+                select : {
+                    views : true
+                }
             }
-        }, views : true},
+        },
+
+        take : 9,
+
+        ...(cursor && {
+            cursor : {
+                id : cursor
+            },
+
+            skip : 1
+        }),
+
         orderBy : { createdAt : "desc"}
     })
 
-    res.status(200).json(new ApiResponse(200, posts))
+    res.status(200).json(new ApiResponse(200, {posts, nextCursor : posts.length ? posts[posts.length -1].id : null}))
 })
 
 const getAllPostsByUser = AsyncHandler(async (req, res) => {
@@ -240,6 +264,7 @@ const getAllPubllicPostsByUser = AsyncHandler(async (req, res) => {
 const getAllPostsBySubs = AsyncHandler(async (req, res) => {
 
     const userId = req.user.id
+    const cursor = req.query.query
 
     const subsscriptions = await prisma.subscription.findMany({
         where : {
@@ -266,15 +291,29 @@ const getAllPostsBySubs = AsyncHandler(async (req, res) => {
                 }
             },
 
-            views : true
+            _count : {
+                select : {
+                    views : true
+                }
+            }
         },
+
+        take : 9,
+
+        ...(cursor && {
+            cursor : {
+                id : cursor
+            },
+
+            skip : 1
+        }),
 
         orderBy : {
             createdAt : "desc"
         }
     })
 
-    res.status(200).json(new ApiResponse(200, posts))
+    res.status(200).json(new ApiResponse(200, {posts, nextCursor : posts.length ? posts[posts.length - 1].id : null}))
 })
 
 const deletePost = AsyncHandler(async (req, res) => {
@@ -349,8 +388,6 @@ const dislikePost = AsyncHandler(async (req, res) => {
             }
         }
     })
-
-    console.log(result)
 
     if(result){
         await prisma.likes.delete({

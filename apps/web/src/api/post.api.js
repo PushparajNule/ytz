@@ -3,17 +3,7 @@ import api from "./client.js";
 class PostApi {
 
     createPost(payload){
-        return api.post("/post/createPost", payload, {
-            onUploadProgress : (event) => {
-                if(event.total){
-                    const percentage = Math.round(
-                        (event.loaded / event.total) * 100
-                    )
-
-                    onprogress?.(percentage)
-                }
-            }
-        })
+        return api.post("/post/createPost", payload)
     }
 
     updatePost(payload){
@@ -28,16 +18,24 @@ class PostApi {
         return api.delete(`/post/deletePost/${id}`)
     }
 
-    getAllPosts(){
-        return api.get(`/post/getAllPosts`)
+    getAllPosts(cursor){
+        return api.get(`/post/getAllPosts`, {
+            params : {
+                query : cursor
+            }
+        })
     }
 
     getAllPostsByUser(id){
         return api.get(`/post/getAllPostsByUser/${id}`)
     }
 
-    getAllPostsBySubs(){
-        return api.get(`/post/getAllPostsBySubs`)
+    getAllPostsBySubs(cursor){
+        return api.get(`/post/getAllPostsBySubs`, {
+            params : {
+                query : cursor
+            }
+        })
     }
 
     getAllPubllicPostsByUser(id){

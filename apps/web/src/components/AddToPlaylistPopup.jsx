@@ -118,7 +118,6 @@ function AddToPlaylistPopup({isOpen, onClose, addedToPlaylists, postId}){
 
                     </div>
                 ))}
-
                 {playlists.length == 0 && <div>
                         You Dont Have Playlists...
                     </div>}

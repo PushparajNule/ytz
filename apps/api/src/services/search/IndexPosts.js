@@ -8,7 +8,7 @@ export const indexAllPosts = async () => {
 
     const posts = await prisma.post.findMany({
         where: {
-            status: "PUBLIC" // Adjust to your Status enum
+            status: "PUBLIC"
         },
 
         include: {

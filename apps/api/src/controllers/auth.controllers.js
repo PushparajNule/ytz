@@ -171,8 +171,6 @@ const currentUser = AsyncHandler(async (req, res) => {
 
     const user = {...safeUser, subscribedTo, subscriberCount}
 
-    console.log(user)
-
     res.status(200).json(new ApiResponse(200, user))
 })
 
@@ -255,11 +253,7 @@ const verifyEmailChange = AsyncHandler(async (req, res) => {
 
     const redisKey = `email-verification:${incomingTokenHash}`;
 
-    console.log(redisKey)
-
     const data = await redisClient.get(redisKey);
-
-    console.log(data)
 
     if (!data) {
         throw new ApiError(404, "Verification Token Expired");

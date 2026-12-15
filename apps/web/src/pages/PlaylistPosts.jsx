@@ -24,8 +24,6 @@ function PlaylistPosts() {
         }
     })
 
-    console.log(playlist)
-
     if(playlistLoading){
         return <Loading text={"Playlist"}/>
     }

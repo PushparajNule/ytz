@@ -4,7 +4,6 @@ function ShareBtn(postId) {
 
     const sharePost = async () => {
         const url = `${window.location.origin}/post/${postId.id}`;
-        console.log(postId.id)
 
         if(navigator.share){
             await navigator.share({
