@@ -80,10 +80,10 @@ function AddToPlaylistPopup({isOpen, onClose, addedToPlaylists, postId}){
     }
 
     useEffect(() => {
-        document.body.style.overflow = "hidden"
+        document.querySelector("#post").style.overflow = "hidden"
 
         return () => {
-            document.body.style.overflow = "visible"
+            document.querySelector("#post").style.overflow = "visible"
         }
     }, [isOpen, onClose])
 

@@ -56,8 +56,8 @@ function Home(){
 
     return (
         <>
-            <div className="max-h-[90vh]">
-                <div className="grid grid-cols-3 gap-8 p-2 overflow-scroll scrollbar-none">
+            <div id="home" className="max-h-[90vh]">
+                <div className="grid grid-cols-3 gap-8 p-2 scrollbar-none">
                     {posts && posts.map((page) => (
                         page.map((post) => (
                             <div key={post?.id}>

@@ -338,7 +338,7 @@ function Post() {
     return (
         <>
         <div className="p-2 grid grid-cols-[70%_30%] h-full">
-            <div className="w-full p-2 rounded border h-full border-gray-400 overflow-scroll scrollbar-none">
+            <div id="post" className="w-full p-2 rounded border h-full border-gray-400 overflow-scroll scrollbar-none">
                 <div className="mt-4">
                     <div className="w-full flex justify-center bg-black rounded-xl">
                         <VideoPlayer videoUrl={post?.video} thumbnailUrl={post?.thumbnail} videoRef={setVideo}/>

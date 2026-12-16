@@ -8,7 +8,7 @@ function PostCard({src, alt="Thumbnail", title, avatar, owner, to, views, postId
     const [modal, setModal] = useState(false)
 
     return (
-        <div className='flex justify-end items-end'>
+        <div className=''>
             <div className='w-max mt-2 p-2 rounded-xl border border-background-main hover:border hover:border-gray-400'>
                 <NavLink to={to}>
                     <div>
@@ -19,41 +19,37 @@ function PostCard({src, alt="Thumbnail", title, avatar, owner, to, views, postId
                 <div className='mt-2'>
                     <div className='flex items-center'>
                         <div className='mr-2'>
-                            <Icon src={avatar} alt='avatar' className='h-10 w-12'/>
+                            <Icon src={avatar} alt='avatar' className='h-12 w-14'/>
                         </div>
 
-                        <div className='w-full'>
+                        <div className='w-full flex justify-between'>
                             <div>
                                 <div>
-                                    {title}
+                                    <div>
+                                        {title}
+                                    </div>
+                                </div>
+
+                                <div className='flex text-sm text-gray-500 justify-between'>
+                                    <div className='flex'>
+                                        <div className='pr-1'>
+                                            {owner} ~
+                                        </div>
+
+                                        <div>
+                                            {views} Views
+                                        </div>
+                                    </div>
+
                                 </div>
                             </div>
 
-                            <div className='flex text-sm text-gray-500 justify-between'>
-                                <div className='flex'>
-                                    <div className='pr-1'>
-                                        {owner} ~
-                                    </div>
-
-                                    <div>
-                                        {views} Views
-                                    </div>
-                                </div>
-
-                                <div>
-                                    <button className='hover:cursor-pointer hover:bg-hover text-white pl-2 pr-2 rounded-full' onClick={() => setModal(!modal)}>
-                                    :
-                                    </button>
-                                </div>
-
+                            <div>
+                                <ListPopup/>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
-
-            <div className={`${!modal && "hidden"} text-gray-400 fixed top-[40%] w-[15%] h-min bg-background-1 p-4 rounded-xl border border-background-1 hover:border hover:border-gray-400`}>
-                {modal && <ListPopup onClose={() => setModal(!modal)} isOpen={modal} owner={owner} postId={postId}/>}
             </div>
         </div>
     )

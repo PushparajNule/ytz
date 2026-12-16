@@ -3,8 +3,9 @@ import Button from "./Button"
 import { useAuth } from "../features/AuthContext"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import playlistApi from "../api/playlist.api"
+import { Popover } from "@base-ui/react"
 
-function ListPopup({onClose, isOpen, owner, postId}){
+function ListPopup({owner, postId}){
 
   const {user} = useAuth()
 
@@ -30,42 +31,24 @@ function ListPopup({onClose, isOpen, owner, postId}){
         }
     })
 
-  useEffect(() => {
-    document.body.style.overflow = 'hidden'
-
-    return () => {
-      document.body.style.overflow = 'visible'
-    }
-  }, [onClose, isOpen])
-
   return (
-    <div>
-      <div className="flex justify-between items-center border-b pb-2">
-        <div>
-          Post Options
-        </div>
+    <Popover.Root>
+      <Popover.Trigger openOnHover={true} className={`text-2xl text-gray-400 hover:text-white pl-2 pr-2 rounded-xl`}>
+        :
+      </Popover.Trigger>
 
-        <div>
-          <Button onClick={() => onClose()}>
-            Close
-          </Button>
-        </div>
-      </div>
-
-      <div>
-        {isOwner && <div className="mt-2 p-2 hover:bg-hover rounded-xl">
-          Edit Post
-        </div>}
-
-        <div className="mt-2 p-2 hover:bg-hover rounded-xl">
-          <button className="hover:cursor-pointer">Add To Watch Later</button>
-        </div>
-
-        <div className="mt-2 p-2 hover:bg-hover rounded-xl">
-          Add To Playlist
-        </div>
-      </div>
-    </div>
+      <Popover.Portal>
+        <Popover.Positioner align="end">
+          <Popover.Popup className={`bg-background-1 p-4 rounded-xl border border-background-1 hover:border-gray-400`}>
+            <Popover.Description className={`text-gray-400`}>
+              <div className="p-2  hover:text-white rounded">Edit Post</div>
+              <div className="p-2  hover:text-white rounded">Add To Watch Later</div>
+              <div className="p-2  hover:text-white rounded">Add To Playlist</div>
+            </Popover.Description>
+          </Popover.Popup>
+        </Popover.Positioner>
+      </Popover.Portal>
+    </Popover.Root>
   )
 }
 
