@@ -31,7 +31,7 @@ function WatchLater(){
                 Watch Later
             </div>
 
-            <div className="grid grid-cols-4 max-h-90 overflow-hidden gap-2.5">
+            <div className="grid grid-cols-4 overflow-hidden gap-2.5">
                 {watchLater && watchLater.map((post) => (
                     <div key={post.postId}>
                         <PostCard src={post.post.thumbnail} title={post.post.title} avatar={post.user.avatar} owner={post.user.username} to={`/post/${post.postId}`} views={post.post.views.length} className="h-60 w-100" />

@@ -7,6 +7,7 @@ import {Account, Appearance, Channel, CreatePlaylist, CreatePost, Home, LikedPos
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { AuthProvider } from './features/AuthContext.jsx'
 import Protected from './features/Protected.jsx'
+import ToastProvider from './components/Toast.jsx'
 
 const route = createBrowserRouter(
   createRoutesFromElements(
@@ -67,7 +68,9 @@ const queryClient = new QueryClient()
 createRoot(document.getElementById('root')).render(
   <QueryClientProvider client={queryClient}>
     <AuthProvider>
-      <RouterProvider router={route} />
+      <ToastProvider>
+        <RouterProvider router={route} />
+      </ToastProvider>
     </AuthProvider>
   </QueryClientProvider>,
 )

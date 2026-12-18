@@ -1,35 +1,45 @@
-import { useEffect } from "react"
-import Button from "./Button"
+import { NavLink } from "react-router";
 import { useAuth } from "../features/AuthContext"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import playlistApi from "../api/playlist.api"
 import { Popover } from "@base-ui/react"
+import { useAppToast } from "../hooks/useAppToast";
+import AddToPlaylistPopup from "./AddToPlaylistPopup";
 
 function ListPopup({owner, postId}){
 
   const {user} = useAuth()
+
+  const toast = useAppToast()
 
   const isOwner = owner == user.username
 
   const queryClient = useQueryClient()
 
   const addToWatchLaterMutation = useMutation({
-        mutationFn : playlistApi.addToWatchLater,
+    mutationFn : playlistApi.addToWatchLater,
 
-        onSuccess : () => {
-            queryClient.invalidateQueries({
-                queryKey : ["user"]
-            })
+    onMutate : () => {
+      toast.success("Adding To Watch Later...")
+    },
 
-            queryClient.invalidateQueries({
-                queryKey : ["post", postId]
-            })
-        },
+    onSuccess : () => {
+        toast.success("Added To Watch Later!!!")
 
-        onError : (error) => {
-            error.response.data.errors
-        }
-    })
+        queryClient.invalidateQueries({
+            queryKey : ["user"]
+        })
+
+        queryClient.invalidateQueries({
+            queryKey : ["post", postId]
+        })
+
+      },
+      
+      onError : (error) => {
+        toast.error("Failed To Add In Watch Later")
+    }
+  })
 
   return (
     <Popover.Root>
@@ -40,10 +50,16 @@ function ListPopup({owner, postId}){
       <Popover.Portal>
         <Popover.Positioner align="end">
           <Popover.Popup className={`bg-background-1 p-4 rounded-xl border border-background-1 hover:border-gray-400`}>
-            <Popover.Description className={`text-gray-400`}>
-              <div className="p-2  hover:text-white rounded">Edit Post</div>
-              <div className="p-2  hover:text-white rounded">Add To Watch Later</div>
-              <div className="p-2  hover:text-white rounded">Add To Playlist</div>
+            <Popover.Description render={<div/>} className={`text-gray-400`}>
+              {isOwner && <div className="p-2  hover:text-white rounded">
+                <NavLink to={``}>Edit Post</NavLink>
+              </div>}
+              <div className="p-2  hover:text-white rounded">
+                <button onClick={() => addToWatchLaterMutation.mutate(postId)} disabled={addToWatchLaterMutation.isPending}>Add To Watch Later</button>
+              </div>
+              <div className="p-2  hover:text-white rounded">
+                <AddToPlaylistPopup postId={postId} />
+              </div>
             </Popover.Description>
           </Popover.Popup>
         </Popover.Positioner>

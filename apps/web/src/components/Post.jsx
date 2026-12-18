@@ -11,12 +11,20 @@ import { useEffect, useRef, useState } from "react"
 import playlistApi from "../api/playlist.api"
 import AddToPlaylistPopup from "./AddToPlaylistPopup"
 import Loading from "./Loading"
+import { useAppToast } from "../hooks/useAppToast"
 
 function Post() {
 
     const {postId} = useParams()
 
     const {user} = useAuth()
+
+    const toast = useAppToast()
+
+    const watchLaterRef = useRef(null)
+    const likePostRef = useRef(null)
+    const dislikePostRef = useRef(null)
+    const subscribeRef = useRef(null)
 
     const {data : post, isLoading, isSuccess} = useQuery({
         queryKey : ["post", postId],
@@ -37,6 +45,11 @@ function Post() {
         mutationFn : subsApi.subscribe,
 
         onSuccess : () => {
+
+            subscribeRef.current = !(subscribeRef.current)
+
+            toast.success(`Subscribed To ${post?.user?.username}`)
+
             queryClient.invalidateQueries({
                 queryKey : ["user"]
             })
@@ -55,6 +68,11 @@ function Post() {
         mutationFn : subsApi.unsubscribe,
 
         onSuccess : () => {
+
+            subscribeRef.current = !(subscribeRef.current)
+
+            toast.success(`Unsubscribed To ${post?.user?.username}`)
+
             queryClient.invalidateQueries({
                 queryKey : ["user"]
             })
@@ -73,6 +91,12 @@ function Post() {
         mutationFn : postApi.likePost,
 
         onSuccess : () => {
+
+            likePostRef.current = !(likePostRef.current)
+            dislikePostRef.current = !(dislikePostRef.current)
+
+            toast.success("Post Liked")
+
             queryClient.invalidateQueries({
                 queryKey : ["user"]
             })
@@ -91,6 +115,12 @@ function Post() {
         mutationFn : postApi.dislikePost,
 
         onSuccess : () => {
+
+            dislikePostRef.current = !(dislikePostRef.current)
+            likePostRef.current = !(likePostRef.current)
+
+            toast.success("Post Disliked")
+
             queryClient.invalidateQueries({
                 queryKey : ["user"]
             })
@@ -109,6 +139,12 @@ function Post() {
         mutationFn : postApi.unlikePost,
 
         onSuccess : () => {
+
+            likePostRef.current = !(likePostRef.current)
+            dislikePostRef.current = !(dislikePostRef.current)
+
+            toast.success("Removed Like From Post")
+
             queryClient.invalidateQueries({
                 queryKey : ["user"]
             })
@@ -127,6 +163,12 @@ function Post() {
         mutationFn : postApi.undislikePost,
 
         onSuccess : () => {
+
+            dislikePostRef.current = !(dislikePostRef.current)
+            likePostRef.current = !(likePostRef.current)
+
+            toast.success("Removed Dislike From Post")
+
             queryClient.invalidateQueries({
                 queryKey : ["user"]
             })
@@ -206,6 +248,10 @@ function Post() {
 
     useEffect(() => {
         try {
+            watchLaterRef.current = post?.addedToWatchLater
+            likePostRef.current = post?.isPostLiked
+            dislikePostRef.current = post?.isPostDisliked
+            subscribeRef.current = post?.isSubscribed
             if(progressFetched == true && progress == null){
                 createProgressMutation.mutateAsync(postId);
             } else {
@@ -297,6 +343,11 @@ function Post() {
         mutationFn : playlistApi.addToWatchLater,
 
         onSuccess : () => {
+
+            watchLaterRef.current = (!(watchLaterRef.current))
+
+            toast.success("Added To Watch Later!!!")
+
             queryClient.invalidateQueries({
                 queryKey : ["user"]
             })
@@ -306,8 +357,8 @@ function Post() {
             })
         },
 
-        onError : (error) => {
-            error.response.data.errors
+        onError : () => {
+            toast.error("Failed To Add To Watch Later")
         }
     })
 
@@ -315,6 +366,11 @@ function Post() {
         mutationFn : playlistApi.removeFromWatchLater,
 
         onSuccess : () => {
+
+            watchLaterRef.current = (!(watchLaterRef.current))
+
+            toast.success("Removed From Watch Later")
+
             queryClient.invalidateQueries({
                 queryKey : ["user"]
             })
@@ -325,7 +381,7 @@ function Post() {
         },
 
         onError : (error) => {
-            error.response.data.errors
+            toast.error("Failed To Process Query")
         }
     })
 
@@ -367,15 +423,15 @@ function Post() {
 
                         <div className="flex justify-evenly items-center w-full">
                             <div>
-                                {user?.id === post?.owner ? "" : post?.isSubscribed ? <Button onClick={() => unsubscribeMutation.mutate(post?.owner)}>Subscribed</Button> : <Button className="h-min" onClick={() => subscribeMutation.mutate(post?.owner)} disabled={subscribeMutation.isPending}>{subscribeMutation.isPending ? "Subscribing" : "Subscribe"}</Button>}
+                                {user?.id === post?.owner ? "" : subscribeRef.current ? <Button className={unsubscribeMutation.isPending && `text-gray-400`} onClick={() => unsubscribeMutation.mutate(post?.owner)}>Subscribed</Button> : <Button className={subscribeMutation.isPending && `text-gray-400`} onClick={() => subscribeMutation.mutate(post?.owner)} disabled={subscribeMutation.isPending}>Subscribe</Button>}
                             </div>
 
                             <div>
-                                {post?.isPostLiked ? <Button onClick={() => unlikeMutation.mutate(postId)} disabled={unlikeMutation.isPending}>{unlikeMutation.isPending ? "Unliking" : "Liked"}</Button> : <Button className="h-min" onClick={() => likeMutation.mutate(postId)} disabled={likeMutation.isPending}>{likeMutation.isPending ? "Liking" : "Like"}</Button>}
+                                {likePostRef.current ? <Button className={unlikeMutation.isPending && `text-gray-400`} onClick={() => unlikeMutation.mutate(postId)} disabled={unlikeMutation.isPending}>Liked</Button> : <Button className={likeMutation.isPending && `text-gray-400`} onClick={() => likeMutation.mutate(postId)} disabled={likeMutation.isPending}>Like</Button>}
                             </div>
 
                             <div>
-                                {post?.isPostDisliked ? <Button onClick={() => undislikeMutation.mutate(postId)} disabled={undislikeMutation.isPending}>{undislikeMutation.isPending ? "Undisliking" : "Disliked"}</Button> : <Button onClick={() => dislikeMutation.mutate(postId)} disabled={dislikeMutation.isPending}>{dislikeMutation.isPending ? "Disliking" : "Dislike"}</Button>}
+                                {dislikePostRef.current ? <Button className={undislikeMutation.isPending && `text-gray-400`} onClick={() => undislikeMutation.mutate(postId)} disabled={undislikeMutation.isPending}>Disliked</Button> : <Button className={dislikeMutation.isPending && `text-gray-400`} onClick={() => dislikeMutation.mutate(postId)} disabled={dislikeMutation.isPending}>Dislike</Button>}
                             </div>
 
                             <div>
@@ -383,12 +439,11 @@ function Post() {
                             </div>
 
                             <div>
-                                {post?.addedToWatchLater ? <Button onClick={() => removeFromWatchLaterMutation.mutate(postId)} disabled={removeFromWatchLaterMutation.isPending}>{removeFromWatchLaterMutation.isPending ? "Removing From Watch Later" : "Remove From Watch Later"}</Button> : <Button onClick={() => addToWatchLaterMutation.mutate(postId)} disabled={addToWatchLaterMutation.isPending}>{addToWatchLaterMutation.isPending ? "Adding To Watch Later" : "Add To Watch Later"}</Button>}
+                                {watchLaterRef.current ? <Button className={removeFromWatchLaterMutation.isPending && `text-gray-400`} onClick={() => removeFromWatchLaterMutation.mutate(postId)} disabled={removeFromWatchLaterMutation.isPending}>Remove From Watch Later</Button> : <Button className={addToWatchLaterMutation.isPending && `text-gray-400`} onClick={() => addToWatchLaterMutation.mutate(postId)} disabled={addToWatchLaterMutation.isPending}>Add To Watch Later</Button>}
                             </div>
 
-                            <div>
-                                <Button onClick={() => setIsPlaylistOpen(true)} className="">Save To Playlist</Button>
-                                    {isPlaylistOpen && <AddToPlaylistPopup isOpen={isPlaylistOpen} onClose={() => setIsPlaylistOpen(false)} addedToPlaylists={post.addedToPlaylist} postId={postId} />}
+                            <div className="cursor-pointer hover:bg-hover border-b pl-2 pr-2 rounded-xl p-1">
+                                <AddToPlaylistPopup addedToPlaylists={post.addedToPlaylist} postId={postId}/>
                             </div>
                         </div>
                     </div>

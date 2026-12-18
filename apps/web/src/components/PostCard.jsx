@@ -1,11 +1,8 @@
 import { NavLink } from 'react-router'
 import Icon from './Icon'
-import { useState } from 'react'
 import ListPopup from './ListPopup'
 
 function PostCard({src, alt="Thumbnail", title, avatar, owner, to, views, postId, className = "h-80 w-130"}){
-
-    const [modal, setModal] = useState(false)
 
     return (
         <div className=''>
@@ -45,7 +42,7 @@ function PostCard({src, alt="Thumbnail", title, avatar, owner, to, views, postId
                             </div>
 
                             <div>
-                                <ListPopup/>
+                                <ListPopup owner={owner} postId={postId}/>
                             </div>
                         </div>
                     </div>

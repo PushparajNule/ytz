@@ -8,8 +8,20 @@ const addToWatchLater = AsyncHandler(async (req, res) => {
     const userId = req.user.id
     const postId = req.params.id
 
-    await prisma.watchList.create({
-        data : {
+    await prisma.watchList.upsert({
+        where : {
+            userId_postId : {
+                userId : userId,
+                postId : postId
+            }
+        },
+
+        update : {
+            userId : userId,
+            postId : postId
+        },
+
+        create : {
             userId : userId,
             postId : postId
         }
