@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { useParams } from "react-router"
+import { useNavigate, useParams } from "react-router"
 import postApi from "../api/post.api"
 import Icon from "./Icon"
 import Button from "./Button"
@@ -20,6 +20,8 @@ function Post() {
     const {user} = useAuth()
 
     const toast = useAppToast()
+
+    const navigate = useNavigate()
 
     const watchLaterRef = useRef(null)
     const likePostRef = useRef(null)
@@ -442,8 +444,12 @@ function Post() {
                                 {watchLaterRef.current ? <Button className={removeFromWatchLaterMutation.isPending && `text-gray-400`} onClick={() => removeFromWatchLaterMutation.mutate(postId)} disabled={removeFromWatchLaterMutation.isPending}>Remove From Watch Later</Button> : <Button className={addToWatchLaterMutation.isPending && `text-gray-400`} onClick={() => addToWatchLaterMutation.mutate(postId)} disabled={addToWatchLaterMutation.isPending}>Add To Watch Later</Button>}
                             </div>
 
-                            <div className="cursor-pointer hover:bg-hover border-b pl-2 pr-2 rounded-xl p-1">
+                            <div className="hover:bg-hover border-b pl-2 pr-2 rounded-xl p-1">
                                 <AddToPlaylistPopup addedToPlaylists={post.addedToPlaylist} postId={postId}/>
+                            </div>
+
+                            <div>
+                                <Button onClick={() => navigate(`/editPost/${postId}`)}>Edit Post</Button>
                             </div>
                         </div>
                     </div>

@@ -44,7 +44,7 @@ function MyPosts() {
         <div className="grid grid-cols-4 gap-2 p-2">
             {posts && posts.map((post) => (
                 <div key={post?.id}>
-                    <PostCard src={post?.thumbnail} alt={post?.title} title={post?.title} owner={post?.user?.username} avatar={post?.user?.avatar} to={`/post/${post?.id}`} views={post?.views.length} className={`h-60 w-100`} />
+                    <PostCard src={post?.thumbnail} alt={post?.title} title={post?.title} owner={post?.user?.username} avatar={post?.user?.avatar} to={`/post/${post?.id}`} views={post?.views.length} postId={post?.id} className={`h-60 w-100`} />
                 </div>
             ))}
         </div>

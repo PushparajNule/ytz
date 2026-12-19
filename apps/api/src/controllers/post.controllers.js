@@ -14,7 +14,6 @@ const createPost = AsyncHandler(async (req, res) => {
     let thumbnailURL;
     let thumbnailPublicURL;
 
-    
     let videoURL;
     let videoPublicURL;
     

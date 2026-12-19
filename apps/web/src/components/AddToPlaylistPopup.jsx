@@ -94,18 +94,22 @@ function AddToPlaylistPopup({addedToPlaylists, postId}){
 
     return (
     <Popover.Root>
-        <Popover.Trigger openOnHover={true} className={`hover:text-white rounded-xl`}>
+        <Popover.Trigger openOnHover={true} className={`hover:text-white cursor-pointer rounded-xl`}>
             Add To Playlist
         </Popover.Trigger>
 
         <Popover.Portal>
         <Popover.Positioner>
-            <Popover.Popup className={`bg-background-1 p-4 rounded-xl border border-background-1 mt-8 mb-8 hover:border-gray-400`}>
-            <Popover.Description render={<div/>} className={`text-gray-400 flex flex-col justify-center items-center`}>
+            <Popover.Popup className={`bg-background-1 p-4 cursor-pointer rounded-xl border border-background-1 mt-8 mb-8 hover:border-gray-400`}>
+            {playlists.length == 0 ? <Popover.Description render={<div/>} className={`text-gray-400 flex flex-col justify-center items-center`}>
+                <div>You Have No Playlists</div>
+            </Popover.Description> : <Popover.Description render={<div/>} className={`text-gray-400 flex flex-col justify-center items-center`}>
                 {playlists && playlists.map((playlist) => (
                     <div key={playlist.id} className="flex justify-between w-50 items-center p-2">
-                        <div className="text-sm">
-                            {addedToPlaylists?.some((item) => item?.playlistId == playlist?.id) ? <Button onClick={() => removeFromPlaylist(playlist.id)} disabled={removeFromPlaylistMutation.isPending}>{removeFromPlaylistMutation.isPending && removeFromPlaylistMutation.variables.playlistId == playlist.id ? 'Removing...' : 'Remove'}</Button> : <Button onClick={() => addToPlaylist(playlist.id)} disabled={addToPlaylistMutation.isPending}>{addToPlaylistMutation.isPending && addToPlaylistMutation.variables.playlistId == playlist.id ? 'Adding...' : 'Add'}</Button>}
+                        <div className="text-sm text-white">
+                            {addedToPlaylists?.some((item) => item?.playlistId == playlist?.id) ? 
+                            <Button className={removeFromPlaylistMutation.isPending && removeFromPlaylistMutation.variables.playlistId == playlist.id && `text-gray-400`} onClick={() => removeFromPlaylist(playlist.id)} disabled={removeFromPlaylistMutation.isPending}>Remove</Button> : 
+                            <Button className={addToPlaylistMutation.isPending && addToPlaylistMutation.variables.playlistId == playlist.id && `text-gray-400`} onClick={() => addToPlaylist(playlist.id)} disabled={addToPlaylistMutation.isPending}>Add</Button>}
                         </div>
 
                         <div>
@@ -120,7 +124,7 @@ function AddToPlaylistPopup({addedToPlaylists, postId}){
                         
                     </div>
                 ))}
-            </Popover.Description>
+            </Popover.Description>}
             </Popover.Popup>
         </Popover.Positioner>
         </Popover.Portal>

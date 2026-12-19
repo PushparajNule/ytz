@@ -74,7 +74,7 @@ function PlaylistPosts() {
                 <div className="max-h-[90vh] overflow-scroll scrollbar-thumb-gray-400">
                     {playlist && playlist.items.map((post) => (
                         <div key={post.post.id}>
-                            <PostCard src={post.post.thumbnail} title={post.post.title} avatar={post.post.user.avatar} owner={post.post.user.username} to={`/post/${post.post.id}`} views={post.post.views.length} />
+                            <PostCard src={post.post.thumbnail} title={post.post.title} avatar={post.post.user.avatar} owner={post.post.user.username} to={`/post/${post.post.id}`} views={post.post.views.length} postId={post.post.id} />
                         </div>
                     ))}
                 </div>

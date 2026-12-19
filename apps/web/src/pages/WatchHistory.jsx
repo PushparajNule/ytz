@@ -34,7 +34,7 @@ function WatchHistory(){
             <div className="grid grid-cols-4 gap-2.5">
                 {history && history.map((post) => (
                     <div key={post.postId}>
-                        <PostCard src={post.post.thumbnail} title={post.post.title} avatar={post.post.user.avatar} owner={post.post.user.username} to={`/post/${post.postId}`} views={post.post.views.length} className="h-60 w-100"/>
+                        <PostCard src={post.post.thumbnail} title={post.post.title} avatar={post.post.user.avatar} owner={post.post.user.username} to={`/post/${post.postId}`} views={post.post.views.length} postId={post.postId} className="h-60 w-100"/>
                     </div>
                 ))}
             </div>

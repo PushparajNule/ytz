@@ -6,7 +6,7 @@ class PostApi {
         return api.post("/post/createPost", payload)
     }
 
-    updatePost(payload){
+    updatePost({payload, id}){
         return api.patch(`/post/updatePost/${id}`, payload)
     }
 

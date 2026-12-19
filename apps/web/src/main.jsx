@@ -3,7 +3,7 @@ import './index.css'
 import App from './App.jsx'
 import {createBrowserRouter, createRoutesFromElements, Navigate, Route} from 'react-router'
 import { RouterProvider } from 'react-router/dom'
-import {Account, Appearance, Channel, CreatePlaylist, CreatePost, Home, LikedPosts, Login, Logout, MyPosts, PlaylistPosts, Playlists, Post, PrivacyPolicy, SearchResults, Settings, Signup, Subscriptions, UpdateAccount, UpdateAccountDetails, UpdateAvatar, UpdateCoverImage, UpdateEmail, UpdatePassword, WatchHistory, WatchLater} from './pages'
+import {Account, Appearance, Channel, CreatePlaylist, CreatePost, EditPost, Home, LikedPosts, Login, Logout, MyPosts, PlaylistPosts, Playlists, Post, PrivacyPolicy, SearchResults, Settings, Signup, Subscriptions, UpdateAccount, UpdateAccountDetails, UpdateAvatar, UpdateCoverImage, UpdateEmail, UpdatePassword, WatchHistory, WatchLater} from './pages'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { AuthProvider } from './features/AuthContext.jsx'
 import Protected from './features/Protected.jsx'
@@ -33,6 +33,7 @@ const route = createBrowserRouter(
       <Route element={<Protected/>}>
         <Route path='/post/:postId' element={<Post/>} />
         <Route path='subscriptions' element={<Subscriptions/>}/>
+
         <Route>
           <Route path='/:username/account' element={<Account/>}/>
           <Route path='/:username/account/history' element={<WatchHistory/>}/>
@@ -57,6 +58,7 @@ const route = createBrowserRouter(
         </Route>
         
         <Route path='createPost' element={<CreatePost/>}/>
+        <Route path='editPost/:id' element={<EditPost/>}/>
         <Route path='createPlaylist' element={<CreatePlaylist/>}/>
       </Route>
     </Route>

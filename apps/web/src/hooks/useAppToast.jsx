@@ -5,10 +5,12 @@ export function useAppToast() {
 
     return {
         success: (message) => {
-            toastManager.add({
+            const toast = toastManager.add({
                 title: message,
                 type: "success"
-            });
+            })
+
+            return toast.id
         },
 
         error: (message) => {
@@ -16,6 +18,18 @@ export function useAppToast() {
                 title: message,
                 type: "error"
             });
+        },
+
+        info: (message) => {
+            toastManager.add({
+                title: message,
+                type : "info",
+                timeout : "0"
+            })
+        },
+
+        close: (id) => {
+            toastManager.close(id)
         }
-    };
+    }
 }

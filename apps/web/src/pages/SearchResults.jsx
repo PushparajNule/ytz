@@ -30,7 +30,7 @@ function SearchResults(){
             <div className="w-[90%] flex flex-wrap justify-center">
                 {data && data.posts.map((post) => (
                     <div key={post.id} className="h-max">
-                        <PostCard src={post.thumbnail} title={post.title} avatar={post.avatar} owner={post.username} to={`/post/${post.id}`} views={post.views} className={`h-100 w-170`}/>
+                        <PostCard src={post.thumbnail} postId={post.id} title={post.title} avatar={post.avatar} owner={post.username} to={`/post/${post.id}`} views={post.views} className={`h-100 w-170`}/>
                     </div>
                 ))}
             </div>

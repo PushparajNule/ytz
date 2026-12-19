@@ -12,7 +12,11 @@ const route = express.Router()
 route.post("/createPost", authMiddleware, diskUpload.fields([
     {name : "thumbnail", maxCount : 1},
     {name : "video", maxCount : 1}
-]), validateRequest(createPostSchema), createPost)
+]),(req, res, next) => {
+        console.log("BODY:", req.body)
+        console.log("FILES:", req.files)
+        next()
+    }, validateRequest(createPostSchema), createPost)
 
 route.patch("/updatePost/:id", authMiddleware, validateRequest(paramSchema, "params"), checkPostOwnership, validateRequest(updatePostSchema), updatePost)
 

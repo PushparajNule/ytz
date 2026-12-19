@@ -83,7 +83,7 @@ function Subscription(){
                         {posts && posts.map((page) => (
                             page.map((post) =>     
                                 <div key={post?.id} >
-                                    <PostCard src={post?.thumbnail} title={post?.title} avatar={post?.user?.avatar} owner={post?.user?.username} to={`/post/${post?.id}`} views={post?._count?.views} />
+                                    <PostCard src={post?.thumbnail} title={post?.title} postId={post.id} avatar={post?.user?.avatar} owner={post?.user?.username} to={`/post/${post?.id}`} views={post?._count?.views} />
                                 </div>
                             )
                         ))}

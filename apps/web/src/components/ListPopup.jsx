@@ -52,7 +52,7 @@ function ListPopup({owner, postId}){
           <Popover.Popup className={`bg-background-1 p-4 rounded-xl border border-background-1 hover:border-gray-400`}>
             <Popover.Description render={<div/>} className={`text-gray-400`}>
               {isOwner && <div className="p-2  hover:text-white rounded">
-                <NavLink to={``}>Edit Post</NavLink>
+                <NavLink to={`/editPost/${postId}`}>Edit Post</NavLink>
               </div>}
               <div className="p-2  hover:text-white rounded">
                 <button onClick={() => addToWatchLaterMutation.mutate(postId)} disabled={addToWatchLaterMutation.isPending}>Add To Watch Later</button>
